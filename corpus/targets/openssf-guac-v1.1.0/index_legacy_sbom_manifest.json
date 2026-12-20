@@ -1,0 +1,1 @@
+{"schemaVersion":2,"mediaType":"application/vnd.oci.image.manifest.v1+json","config":{"mediaType":"application/vnd.oci.image.config.v1+json","size":233,"digest":"sha256:074fcd7fcbc0349c01e7569e51f5c570849c4c9673c5e30ac31ed6c0cc716adf"},"layers":[{"mediaType":"text/spdx+json","size":540851,"digest":"sha256:627d4842deafc4c84e5093f51051060fc5c4ef1ee1e5a622a5d6cdb60cf0d96c"}]}

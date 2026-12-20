@@ -1,0 +1,31 @@
+# Valid Zarf v1.1.1 v1beta1 package definition for OpenSSF Scorecard v5.7.0.
+# Digest-pinned to the verified GHCR multi-arch index harvested 2026-12-17.
+# Conforms to zarf-dev/zarf@v1.1.1/src/api/v1beta1/{package.go,component.go}:
+#   - metadata.annotations (not metadata.url/source)
+#   - components required by default (no `required:` field)
+#   - components[].images as object list (`- name: ...`)
+#   - components[].files[].destination (not `target:`)
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+
+metadata:
+  name: openssf-scorecard
+  description: Air-gap deployable OpenSSF Scorecard v5.7.0 with offline Sigstore verification evidence
+  version: "5.7.0"
+  architecture: amd64
+  annotations:
+    org.opencontainers.image.url: https://github.com/ossf/scorecard
+    org.opencontainers.image.source: https://github.com/ashum9/zarf-airgap-trust
+
+components:
+  - name: scorecard-runner
+    description: Digest-pinned OpenSSF Scorecard v5.7.0 container image
+    images:
+      # Multi-arch OCI index (signed via Fulcio keyless Bundle v0.3 + RFC3161 TSA;
+      # see docs/UPSTREAM_OPENSSF_GAPS.md for per-platform signing recommendation).
+      - name: ghcr.io/ossf/scorecard:v5.7.0@sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f
+    files:
+      - source: ../../../corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json
+        destination: /etc/zarf-trust/trusted_root.json
+      - source: ../../../corpus/trusted-signers.yaml
+        destination: /etc/zarf-trust/trusted-signers.yaml

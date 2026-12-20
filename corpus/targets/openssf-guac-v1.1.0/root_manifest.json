@@ -1,0 +1,24 @@
+{
+   "schemaVersion": 2,
+   "mediaType": "application/vnd.docker.distribution.manifest.list.v2+json",
+   "manifests": [
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 2427,
+         "digest": "sha256:87ec231ea5548ff4f849af3567ce79a89b31b9f88dcbcf4dbc3eaffdadefab59",
+         "platform": {
+            "architecture": "amd64",
+            "os": "linux"
+         }
+      },
+      {
+         "mediaType": "application/vnd.docker.distribution.manifest.v2+json",
+         "size": 2427,
+         "digest": "sha256:503bb1b2fe56531b21e6efb11eb9d01c4751b861b270e1427e77c6681a31f015",
+         "platform": {
+            "architecture": "arm64",
+            "os": "linux"
+         }
+      }
+   ]
+}

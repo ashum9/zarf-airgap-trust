@@ -1,0 +1,93 @@
+{
+  "spec": {
+    "id": "zarf-agent-v1.1.1",
+    "project": "zarf-dev/zarf (agent)",
+    "ecosystem": "Zarf",
+    "reference": "ghcr.io/zarf-dev/zarf/agent:v1.1.1",
+    "kind": "image",
+    "description": "Zarf v1.1.1 agent container image (AWS KMS RSA-4096 index-only + TSA + ORAS empty-type trap + unsigned BuildKit attestations)",
+    "preferredArch": "amd64"
+  },
+  "harvestedAt": "2026-12-17T09:46:33.883156Z",
+  "registry": "ghcr.io",
+  "repository": "zarf-dev/zarf/agent",
+  "tag": "v1.1.1",
+  "rootDigest": "sha256:2c680d2675f3a4677111d5d381578b78d878609f4ba8ef4942691e3152b56dd2",
+  "rootMediaType": "application/vnd.oci.image.index.v1+json",
+  "rootSize": 1607,
+  "rootManifestFile": "root_manifest.json",
+  "isMultiArchIndex": true,
+  "nativeReferrersHTTP": 404,
+  "fallbackTagUsed": true,
+  "platforms": [
+    {
+      "os": "linux",
+      "architecture": "amd64",
+      "digest": "sha256:d248eff1120b3a474d924c8f83394ffdfab03aa48f60920ec211696a732141ae",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 673,
+      "manifestFile": "platform_linux_amd64_manifest.json",
+      "totalLayerBytes": 64403851
+    },
+    {
+      "os": "linux",
+      "architecture": "arm64",
+      "digest": "sha256:bdfd940b12f954fdb9fa5a43f731e23adb4eff76e3472c91fdfb9b64c28e7160",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 673,
+      "manifestFile": "platform_linux_arm64_manifest.json",
+      "totalLayerBytes": 58247369
+    }
+  ],
+  "buildKitAttestations": [
+    {
+      "digest": "sha256:fb47dd880f5c07a310abadef2b2ea483f56e59d750774e5cdbdcee610a975e85",
+      "referenceDigest": "sha256:bdfd940b12f954fdb9fa5a43f731e23adb4eff76e3472c91fdfb9b64c28e7160",
+      "size": 837,
+      "layerMediaTypes": [
+        "application/vnd.in-toto+json"
+      ],
+      "predicateTypes": [
+        "https://slsa.dev/provenance/v1"
+      ],
+      "cryptographicallySigned": false
+    },
+    {
+      "digest": "sha256:4624ee137dad17db71f28e61290805e2489fa3b60a756a1f89b90b6a2d88cabf",
+      "referenceDigest": "sha256:d248eff1120b3a474d924c8f83394ffdfab03aa48f60920ec211696a732141ae",
+      "size": 837,
+      "layerMediaTypes": [
+        "application/vnd.in-toto+json"
+      ],
+      "predicateTypes": [
+        "https://slsa.dev/provenance/v1"
+      ],
+      "cryptographicallySigned": false
+    }
+  ],
+  "indexReferrers": [
+    {
+      "subjectDigest": "sha256:2c680d2675f3a4677111d5d381578b78d878609f4ba8ef4942691e3152b56dd2",
+      "subjectScope": "index",
+      "manifestDigest": "sha256:7775b6304e88d0718761595391e2d34730653367c8a80cbca76762cbcbd8868e",
+      "manifestSize": 876,
+      "indexClaimedArtifactType": "application/vnd.oci.empty.v1+json",
+      "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "orasEmptyTypeTrap": true,
+      "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "blobDigest": "sha256:783273cde8f5cefd1a43170ecad3ab1cd029b67da1dbb4ccb9ce1ec7de267f3e",
+      "blobSize": 6583,
+      "bundleFile": "index_ref_00_bundle.json",
+      "manifestFile": "index_ref_00_manifest.json",
+      "annotations": {
+        "dev.sigstore.bundle.content": "dsse-envelope",
+        "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+        "org.opencontainers.image.created": "2026-12-16T05:32:24Z"
+      },
+      "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+      "isSigstoreBundle": true
+    }
+  ],
+  "totalAllArchImageBytes": 122651220,
+  "singleArchImageBytes": 64403851
+}

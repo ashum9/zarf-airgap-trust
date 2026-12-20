@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 330" width="920" height="330" role="img" aria-label="Zarf v1.1.1 3-way trust split and pure-Go sigstore-go migration">
+  <style>
+    .bg { fill: #FAF9F6; }
+    .kicker { font: 700 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #0F766E; letter-spacing: 0.08em; }
+    .title { font: 800 18px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #111827; }
+    .box-t { font: 700 13px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #111827; }
+    .box-s { font: 500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #4B5563; }
+    .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1F2937; }
+    .pill { font: 700 10px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #FFFFFF; letter-spacing: 0.04em; }
+    .lbl { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #374151; }
+  </style>
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="330" rx="12"/>
+  <text x="28" y="30" class="kicker">ARCHITECTURE 01 · ZARF v1.1.1 (DEC 16) MIGRATION &amp; 3-WAY TRUST SPLIT</text>
+  <text x="28" y="54" class="title">Unifying Zarf v1.1.1's Three Release Trust Paths Under Pure-Go sigstore-go v1.3.0</text>
+
+  <!-- Top split row: 3 release surfaces -->
+  <rect x="28" y="76" width="272" height="94" rx="10" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+  <rect x="206" y="66" width="84" height="20" rx="10" fill="#B91C1C"/>
+  <text x="248" y="80" text-anchor="middle" class="pill">AWS KMS</text>
+  <text x="42" y="100" class="box-t">1. zarf/agent:v1.1.1 (OCI)</text>
+  <text x="42" y="118" class="box-s">Signed via AWS KMS RSA-4096 (index only)</text>
+  <text x="42" y="135" class="box-s">cosign.go:436 skips embedded root on Key</text>
+  <text x="42" y="152" class="mono">GHCR 404 + empty.v1+json trap + 1 TSA</text>
+
+  <rect x="324" y="76" width="272" height="94" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="494" y="66" width="92" height="20" rx="10" fill="#B45309"/>
+  <text x="540" y="80" text-anchor="middle" class="pill">KEYLESS #5743</text>
+  <text x="338" y="100" class="box-t">2. init v1alpha1 &amp; v1beta1</text>
+  <text x="338" y="118" class="box-s">v1alpha1: release.yml | v1beta1: reusable</text>
+  <text x="338" y="135" class="box-s">SAN differs (#5743); 0 RFC3161 TSA today</text>
+  <text x="338" y="152" class="mono">Needs Fulcio OID .1.14 caller-ref pin</text>
+
+  <rect x="620" y="76" width="272" height="94" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.6"/>
+  <rect x="782" y="66" width="100" height="20" rx="10" fill="#475569"/>
+  <text x="832" y="80" text-anchor="middle" class="pill">GAP #2704</text>
+  <text x="634" y="100" class="box-t">3. GoReleaser CLI &amp; OpenSSF</text>
+  <text x="634" y="118" class="box-s">zarf_v1.1.1_* &amp; checksums.txt unsigned</text>
+  <text x="634" y="135" class="box-s">rekor cosign.pub stale; osv-scanner 0 sigs</text>
+  <text x="634" y="152" class="mono">guac .sbom tag unsigned (540 KB)</text>
+
+  <!-- Down arrows into unified engine -->
+  <line x1="164" y1="170" x2="164" y2="206" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="460" y1="170" x2="460" y2="206" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="756" y1="170" x2="756" y2="206" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Unified Pure-Go sigstore-go engine -->
+  <rect x="28" y="210" width="864" height="100" rx="10" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+  <rect x="738" y="200" width="144" height="20" rx="10" fill="#0F766E"/>
+  <text x="810" y="214" text-anchor="middle" class="pill">0 COSIGN / 0 CLOUD SDK</text>
+  <text x="44" y="235" class="box-t">Unified Air-Gap Engine: Pure-Go sigstore-go v1.3.0 + oras-go/v2 (bin/zarf-trust, 0 Outbound HTTP)</text>
+  <text x="44" y="255" class="box-s">1. TrustedMaterialCollection{embedded_trusted_root.json, keyMat} verifies BOTH keyless (CTLog SCTs) &amp; KMS+Rekor+TSA offline (fixes cosign.go:436)</text>
+  <text x="44" y="273" class="box-s">2. Declarative trusted-signers.yaml (#4899 / ZEP-0038 fail-closed) enforces exact SAN + Fulcio OID 1.3.6.1.4.1.57264.1.14 + hex log keyID errors (#5823)</text>
+  <text x="44" y="293" class="mono">Verified live: 21/21 real Sigstore v0.3 bundles across 11 releases | 12/12 real crypto tamper controls | 0 AWS/Azure/GCP SDKs (#5763)</text>
+</svg>

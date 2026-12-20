@@ -1,0 +1,100 @@
+# Continuous Air-Gap Verification CI Harness
+#
+# Proves in a clean Linux runner on every push & PR:
+#   1. `go vet`, `go mod tidy` cleanliness, and `go test -race ./...` (including
+#      panicking PoisonTransport + poisoned DNS resolver zero-network tests).
+#   2. Zero Cosign / AWS / Azure / GCP SDK linkage check (Zarf #5763 denylist).
+#   3. Full offline replay of all 11 harvested targets + 12 tamper controls +
+#      ZEP-0080 OCI-layout audit + SVG chart rendering inside a kernel-isolated
+#      `docker run --network none` container, diffed byte-for-byte against
+#      committed `results/*.json` and `docs/figures/*.svg`.
+#   4. Real Zarf v1.1.1 CLI verification: validates SHA-256 of Zarf Linux binary,
+#      generates an offline TrustedRoot, and lints our v1beta1 example packages.
+name: Offline Air-Gap Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  go-race-and-airgap-container:
+    name: Go race tests, --network none replay & Zarf v1.1.1 check
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify go.mod cleanliness, go vet, and race-enabled tests
+        env:
+          GOTOOLCHAIN: local
+        run: |
+          go mod tidy
+          git diff --exit-code go.mod go.sum
+          go vet ./...
+          go test -race -count=1 -v ./...
+
+      - name: Verify zero Cosign / cloud-SDK credential-helper linkage (Zarf #5763)
+        env:
+          GOTOOLCHAIN: local
+        run: |
+          if go list -deps ./cmd/zarf-trust | grep -E "cosign|ecr-login|docker-credential-acr|aws-sdk|azure-sdk|cloud.google.com"; then
+            echo "::error::Disallowed Cosign or cloud-SDK package linked into zarf-trust!"
+            exit 1
+          fi
+          echo "PASS: 0 Cosign/cloud-SDK packages linked."
+
+      - name: Build static Linux binary and replay inside --network none container
+        env:
+          CGO_ENABLED: "0"
+          GOOS: linux
+          GOARCH: amd64
+          GOTOOLCHAIN: local
+        run: |
+          go build -o bin/zarf-trust-linux ./cmd/zarf-trust
+          mkdir -p /tmp/airgap-out/figures
+          docker run --rm --network none \
+            -v "${PWD}:/repo:ro" \
+            -v "/tmp/airgap-out:/out:rw" \
+            -w /repo \
+            alpine:3.21 \
+            sh -eu -c '
+              ./bin/zarf-trust-linux verify --base-dir /repo --corpus /repo/corpus --policy /repo/corpus/trusted-signers.yaml --out /out/offline_verification_report.json
+              ./bin/zarf-trust-linux tamper-audit --base-dir /repo --corpus /repo/corpus --trusted-root /repo/corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json --out /out/tamper_matrix.json
+              ./bin/zarf-trust-linux mirror-audit --base-dir /repo --corpus /repo/corpus --policy /repo/corpus/trusted-signers.yaml --verify-report /out/offline_verification_report.json --arch amd64 --out /out/zep0080_kyverno_matrix.json
+              ./bin/zarf-trust-linux diff-roots --left /repo/corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json --right /repo/corpus/trust_roots/sigstore_public_tuf_2026-12-17.trusted_root.json --out /out/trusted_root_diff.json
+              ./bin/zarf-trust-linux render-charts --results /out --out-dir /out/figures
+            '
+          # Prove byte-for-byte determinism between --network none container replay and committed artifacts!
+          for f in offline_verification_report.json tamper_matrix.json zep0080_kyverno_matrix.json trusted_root_diff.json; do
+            diff -u "results/${f}" "/tmp/airgap-out/${f}"
+          done
+          for s in fig1_openssf_trust_matrix.svg fig2_airgap_tamper_verification.svg fig3_zep0080_kyverno_admission.svg; do
+            diff -u "docs/figures/${s}" "/tmp/airgap-out/figures/${s}"
+          done
+
+      - name: Real Zarf v1.1.1 CLI binary & v1beta1 config smoke check
+        env:
+          ZARF_VERSION: v1.1.1
+          ZARF_LINUX_AMD64_SHA256: a892491b444a38c061b62c87e123da070405e3431fcd1e9adf597129c9aca59f
+        run: |
+          curl -fsSL "https://github.com/zarf-dev/zarf/releases/download/${ZARF_VERSION}/zarf_${ZARF_VERSION}_Linux_amd64" -o /tmp/zarf
+          echo "${ZARF_LINUX_AMD64_SHA256}  /tmp/zarf" | sha256sum -c -
+          chmod +x /tmp/zarf
+          /tmp/zarf version
+          /tmp/zarf tools trusted-root create --with-default-services --out /tmp/live_root.json
+          /tmp/zarf dev lint examples/v1beta1-packages/scorecard-v5.7.0
+          /tmp/zarf dev lint examples/v1beta1-packages/guac-v1.1.0
+
+      - name: Verify SHA-256 reproducibility manifest
+        run: |
+          sha256sum -c MANIFEST.sha256

@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 318" width="920" height="318" role="img" aria-label="Zero-HTTP air-gap isolation and 12-control cryptographic tamper suite">
+  <style>
+    .bg { fill: #FAF9F6; }
+    .kicker { font: 700 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #0F766E; letter-spacing: 0.08em; }
+    .title { font: 800 18px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #111827; }
+    .box-t { font: 700 13px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #111827; }
+    .box-s { font: 500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #4B5563; }
+    .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1F2937; }
+    .pill { font: 700 10px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #FFFFFF; letter-spacing: 0.04em; }
+    .lbl { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #374151; }
+  </style>
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="318" rx="12"/>
+  <text x="28" y="30" class="kicker">PIPELINE 03 · MATHEMATICALLY ENFORCED AIR-GAP &amp; 12-CONTROL CRYPTO TAMPER SUITE</text>
+  <text x="28" y="54" class="title">How PoisonTransport, DNS Poison &amp; 12 Real Cryptographic Controls Prove Offline Integrity</text>
+
+  <!-- Stage 1 -->
+  <rect x="28" y="80" width="204" height="126" rx="10" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+  <rect x="130" y="70" width="92" height="20" rx="10" fill="#0F766E"/>
+  <text x="176" y="84" text-anchor="middle" class="pill">0 HTTP / DNS</text>
+  <text x="42" y="106" class="box-t">1. Air-Gap Guard</text>
+  <text x="42" y="125" class="box-s">Panicking RoundTripper</text>
+  <text x="42" y="142" class="box-s">Poisoned Go DNS resolver</text>
+  <text x="42" y="159" class="box-s">CI: docker --network none</text>
+  <text x="42" y="178" class="mono">outboundHTTPBlocked = 0</text>
+  <text x="42" y="194" class="mono">Root SHA256 identical</text>
+
+  <line x1="232" y1="143" x2="254" y2="143" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Stage 2 -->
+  <rect x="258" y="80" width="204" height="126" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="366" y="70" width="86" height="20" rx="10" fill="#1D4ED8"/>
+  <text x="409" y="84" text-anchor="middle" class="pill">NC-01..05</text>
+  <text x="272" y="106" class="box-t">2. Identity &amp; Key Gate</text>
+  <text x="272" y="125" class="box-s">1-bit zarf.yaml flip (NC-01)</text>
+  <text x="272" y="142" class="box-s">#5743 SAN mismatch (NC-02)</text>
+  <text x="272" y="159" class="box-s">OID .1.14 spoof (NC-03)</text>
+  <text x="272" y="176" class="box-s">Wrong OIDC issuer (NC-04)</text>
+  <text x="272" y="193" class="mono">Rekor stale pubkey (NC-05)</text>
+
+  <line x1="462" y1="143" x2="484" y2="143" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Stage 3 -->
+  <rect x="488" y="80" width="204" height="126" rx="10" fill="#FFFFFF" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="596" y="70" width="86" height="20" rx="10" fill="#B45309"/>
+  <text x="639" y="84" text-anchor="middle" class="pill">NC-06..08</text>
+  <text x="502" y="106" class="box-t">3. Rekor, Merkle &amp; TSA</text>
+  <text x="502" y="125" class="box-s">Stripped tlog+TSA (NC-06)</text>
+  <text x="502" y="142" class="box-s">Bad Merkle proof with valid</text>
+  <text x="502" y="157" class="box-s">SET still caught (NC-07)</text>
+  <text x="502" y="176" class="box-s">Hex log keyID error for</text>
+  <text x="502" y="193" class="mono">stale root #5823 (NC-08)</text>
+
+  <line x1="692" y1="143" x2="714" y2="143" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Stage 4 -->
+  <rect x="718" y="80" width="174" height="126" rx="10" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+  <rect x="794" y="70" width="88" height="20" rx="10" fill="#0F766E"/>
+  <text x="838" y="84" text-anchor="middle" class="pill">NC-09..12</text>
+  <text x="730" y="106" class="box-t">4. Policy &amp; KMS</text>
+  <text x="730" y="125" class="box-s">Unsigned BuildKit (09)</text>
+  <text x="730" y="142" class="box-s">Fail-closed glob (10)</text>
+  <text x="730" y="159" class="box-s">Provenance smuggle</text>
+  <text x="730" y="176" class="box-s">blocked (NC-11)</text>
+  <text x="730" y="193" class="mono">AWS KMS offline (12)</text>
+
+  <!-- Bottom verification strip -->
+  <rect x="28" y="226" width="864" height="72" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="44" y="250" class="box-t">Verified Output Contract (6/6 Go -race Packages + 100% Deterministic SHA-256 Manifest)</text>
+  <text x="44" y="270" class="box-s">Signature-first multi-doc zarf.yaml aggregateChecksum verification (v1alpha1 metadata + v1beta1 build) before unpacking layers.</text>
+  <text x="44" y="288" class="mono">make all -> go vet + dep-audit (0 Cosign/SDKs) + 21/21 bundles + 12/12 tamper controls + ZEP-0080 OCI read-back + SVGs + manifest</text>
+</svg>

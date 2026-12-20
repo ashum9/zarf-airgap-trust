@@ -1,0 +1,28 @@
+{
+  "leftPath": "corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json",
+  "rightPath": "corpus/trust_roots/sigstore_public_tuf_2026-12-17.trusted_root.json",
+  "leftSHA256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
+  "rightSHA256": "6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66",
+  "byteIdentical": true,
+  "leftTLogIDs": [
+    "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "cf1199155bddd051268d1f16ac5c0c75c009f6fb5a63f4177f8e18d7051e3fa0"
+  ],
+  "rightTLogIDs": [
+    "c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d",
+    "cf1199155bddd051268d1f16ac5c0c75c009f6fb5a63f4177f8e18d7051e3fa0"
+  ],
+  "leftCTLogIDs": [
+    "086092f02852ff6845d1d16b27849c456718ac163dc338d26de6bc2206366f72",
+    "dd3d306ac6c7113263191e1c99673702a24a5eb8de3cadff878a72802f29ee8e"
+  ],
+  "rightCTLogIDs": [
+    "086092f02852ff6845d1d16b27849c456718ac163dc338d26de6bc2206366f72",
+    "dd3d306ac6c7113263191e1c99673702a24a5eb8de3cadff878a72802f29ee8e"
+  ],
+  "leftFulcioCAs": 2,
+  "rightFulcioCAs": 2,
+  "leftTSAs": 1,
+  "rightTSAs": 1,
+  "summary": "byteIdentical=true | left(2 tlogs, 2 ctlogs, 2 CAs, 1 TSAs) vs right(2 tlogs, 2 ctlogs, 2 CAs, 1 TSAs)"
+}

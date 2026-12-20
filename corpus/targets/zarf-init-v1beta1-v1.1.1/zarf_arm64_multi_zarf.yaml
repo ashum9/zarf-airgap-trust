@@ -1,0 +1,703 @@
+apiVersion: zarf.dev/v1alpha1
+kind: ZarfInitConfig
+metadata:
+  name: init
+  description: Used to establish a new Zarf cluster
+  version: v1.1.1
+  architecture: arm64
+  aggregateChecksum: 9fb9f39543509c8c88c3e2dbf8f4721463c200ce667dc4ec23c70306d02cfffb
+  allowNamespaceOverride: false
+build:
+  architecture: arm64
+  timestamp: Wed, 16 Dec 2026 05:35:01 +0000
+  version: v1.1.1
+  signed: true
+  versionRequirements:
+  - version: v0.65.0
+    reason: This package contains a chart without a version, which is only supported on v0.65.0+
+  - version: v0.78.0
+    reason: This package uses templatedValuesFiles which require v0.78.0+
+  - version: v0.88.0
+    reason: This package contains v1beta1 versioned charts whose resource filenames require v0.88.0+
+  - version: v0.88.0
+    reason: This package uses v1beta1 deployment success hooks which require v0.88.0+ to run before saving successful state
+  - version: v0.71.0
+    reason: This package contains a bundle format signature which requires Zarf v0.71.0 or later
+  provenanceFiles:
+  - checksums.txt
+  - zarf.bundle.sig
+components:
+- name: k3s
+  required: false
+  only:
+    localOS: linux
+  files:
+  - source: ../../distros/k3s/zarf-clean-k3s.sh
+    target: /opt/zarf/zarf-clean-k3s.sh
+    executable: true
+    template: false
+  - source: k3s/k3s.service
+    target: /etc/systemd/system/k3s.service
+    symlinks:
+    - /etc/systemd/system/multi-user.target.wants/k3s.service
+    template: true
+  - source: https://github.com/k3s-io/k3s/releases/download/v1.34.3+k3s1/k3s-arm64
+    shasum: fa37b06df7ae82b46de6679a8682b6ece2adf531709bed6299086716c1038147
+    target: /usr/sbin/k3s
+    executable: true
+    symlinks:
+    - /usr/sbin/kubectl
+    - /usr/sbin/ctr
+    - /usr/sbin/crictl
+    template: false
+  - source: https://github.com/k3s-io/k3s/releases/download/v1.34.3+k3s1/k3s-airgap-images-arm64.tar.zst
+    shasum: b6cb3c06f19859d3a5fba54b305097e89d2a86b5bce9e8360a46b9d2e67da565
+    target: /var/lib/rancher/k3s/agent/images/k3s.tar.zst
+    template: false
+  actions:
+    onDeploy:
+      defaults:
+        maxRetries: 5
+      before:
+      - maxRetries: 0
+        cmd: if [ "$(uname -m)" != "aarch64" ] && [ "$(uname -m)" != "arm64" ]; then echo "this package architecture is arm64, but the target system has a different architecture. These architectures must be the same" && exit 1; fi
+        description: Check that the host architecture matches the package architecture
+        template: false
+      - maxRetries: 0
+        cmd: ./zarf internal is-valid-hostname
+        description: Check if the current system has a, RFC1123 compliant hostname
+        template: false
+      - cmd: "[ -e /etc/redhat-release ] && systemctl disable firewalld --now || echo ''"
+        description: If running a RHEL variant, disable 'firewalld' per k3s docs
+        template: false
+      onSuccess:
+      - cmd: systemctl daemon-reload
+        description: Reload the system services
+        template: false
+      - cmd: systemctl enable k3s
+        description: Enable 'k3s' to run at system boot
+        template: false
+      - cmd: systemctl restart k3s
+        description: Start the 'k3s' system service
+        template: false
+    onRemove:
+      before:
+      - cmd: /opt/zarf/zarf-clean-k3s.sh
+        description: Remove 'k3s' from the system
+        template: false
+      - cmd: rm /opt/zarf/zarf-clean-k3s.sh
+        description: Remove the cleanup script
+        template: false
+- name: zarf-injector
+  required: true
+  files:
+  - source: https://github.com/zarf-dev/zarf-injector/releases/download/v0.3.0/zarf-injector-arm64
+    shasum: 7a677809accc0d3d9b1cddc8d6be07ebf0a883a1db887e50828bb3df0e824577
+    target: "{{ .Runtime.TempDir }}/zarf-injector"
+    executable: true
+    template: false
+- name: zarf-seed-registry
+  required: true
+  charts:
+  - name: docker-registry
+    localPath: ../v1alpha1/zarf-registry/chart
+    namespace: zarf
+    releaseName: zarf-docker-registry
+    templatedValuesFiles:
+    - registry/registry-common-state-values.yaml
+    - registry/seed-registry-state-values.yaml
+    values:
+    - sourcePath: .registry.resources
+      targetPath: .resources
+    - sourcePath: .registry.persistence.existingClaim
+      targetPath: .persistence.existingClaim
+    - sourcePath: .registry.persistence.enabled
+      targetPath: .persistence.enabled
+    - sourcePath: .registry.persistence.size
+      targetPath: .persistence.size
+    - sourcePath: .registry.persistence.storageClass
+      targetPath: .persistence.storageClass
+    - sourcePath: .registry.persistence.accessMode
+      targetPath: .persistence.accessMode
+    - sourcePath: .registry.autoscaling.minReplicas
+      targetPath: .autoscaling.minReplicas
+    - sourcePath: .registry.autoscaling.maxReplicas
+      targetPath: .autoscaling.maxReplicas
+    - sourcePath: .registry.autoscaling.enabled
+      targetPath: .autoscaling.enabled
+    - sourcePath: .registry.caBundle
+      targetPath: .caBundle
+    - sourcePath: .registry.extraEnvVars
+      targetPath: .extraEnvVars
+    - sourcePath: .registry.opentelemetry.exporter
+      targetPath: .opentelemetry.exporter
+    - sourcePath: .registry.serviceAccount.create
+      targetPath: .serviceAccount.create
+    - sourcePath: .registry.serviceAccount.name
+      targetPath: .serviceAccount.name
+    - sourcePath: .registry.serviceAccount.annotations
+      targetPath: .serviceAccount.annotations
+    - sourcePath: .registry.affinity.enabled
+      targetPath: .affinity.enabled
+    - sourcePath: .registry.affinity.custom
+      targetPath: .affinity.custom
+    - sourcePath: .registry.tolerations
+      targetPath: .tolerations
+    - sourcePath: .registry.nodeSelector
+      targetPath: .nodeSelector
+    - sourcePath: .registry.proxy.tolerations
+      targetPath: .proxy.tolerations
+    - sourcePath: .registry.autoscaling.mapReplicasToNodes
+      targetPath: .autoscaling.mapReplicasToNodes
+    - sourcePath: .registry.autoscaling.targetCPUUtilizationPercentage
+      targetPath: .autoscaling.targetCPUUtilizationPercentage
+    - sourcePath: .registry.proxy.hostNetwork
+      targetPath: .proxy.hostNetwork
+    - sourcePath: .registry.securityContext.runAsUser
+      targetPath: .securityContext.runAsUser
+    - sourcePath: .registry.securityContext.fsGroup
+      targetPath: .securityContext.fsGroup
+    - sourcePath: .registry.securityContext.runAsGroup
+      targetPath: .securityContext.runAsGroup
+    schemaValidation: true
+  images:
+  - docker.io/library/registry:3.1.2
+  - docker.io/alpine/socat:1.8.1.3
+  stateAccess:
+  - registryCredentials
+- name: zarf-registry
+  required: true
+  manifests:
+  - name: registry-connect
+    namespace: zarf
+    files:
+    - ../v1alpha1/zarf-registry/connect.yaml
+    template: false
+  - name: kep-1755-registry-annotation
+    namespace: zarf
+    files:
+    - registry/registry-configmap.yaml
+    template: true
+  charts:
+  - name: docker-registry
+    localPath: ../v1alpha1/zarf-registry/chart
+    namespace: zarf
+    releaseName: zarf-docker-registry
+    templatedValuesFiles:
+    - registry/registry-common-state-values.yaml
+    - registry/registry-state-values.yaml
+    values:
+    - sourcePath: .registry.resources
+      targetPath: .resources
+    - sourcePath: .registry.persistence.existingClaim
+      targetPath: .persistence.existingClaim
+    - sourcePath: .registry.persistence.enabled
+      targetPath: .persistence.enabled
+    - sourcePath: .registry.persistence.size
+      targetPath: .persistence.size
+    - sourcePath: .registry.persistence.storageClass
+      targetPath: .persistence.storageClass
+    - sourcePath: .registry.persistence.accessMode
+      targetPath: .persistence.accessMode
+    - sourcePath: .registry.autoscaling.minReplicas
+      targetPath: .autoscaling.minReplicas
+    - sourcePath: .registry.autoscaling.maxReplicas
+      targetPath: .autoscaling.maxReplicas
+    - sourcePath: .registry.autoscaling.enabled
+      targetPath: .autoscaling.enabled
+    - sourcePath: .registry.caBundle
+      targetPath: .caBundle
+    - sourcePath: .registry.extraEnvVars
+      targetPath: .extraEnvVars
+    - sourcePath: .registry.opentelemetry.exporter
+      targetPath: .opentelemetry.exporter
+    - sourcePath: .registry.serviceAccount.create
+      targetPath: .serviceAccount.create
+    - sourcePath: .registry.serviceAccount.name
+      targetPath: .serviceAccount.name
+    - sourcePath: .registry.serviceAccount.annotations
+      targetPath: .serviceAccount.annotations
+    - sourcePath: .registry.affinity.enabled
+      targetPath: .affinity.enabled
+    - sourcePath: .registry.affinity.custom
+      targetPath: .affinity.custom
+    - sourcePath: .registry.tolerations
+      targetPath: .tolerations
+    - sourcePath: .registry.nodeSelector
+      targetPath: .nodeSelector
+    - sourcePath: .registry.proxy.tolerations
+      targetPath: .proxy.tolerations
+    - sourcePath: .registry.autoscaling.mapReplicasToNodes
+      targetPath: .autoscaling.mapReplicasToNodes
+    - sourcePath: .registry.autoscaling.targetCPUUtilizationPercentage
+      targetPath: .autoscaling.targetCPUUtilizationPercentage
+    - sourcePath: .registry.proxy.hostNetwork
+      targetPath: .proxy.hostNetwork
+    - sourcePath: .registry.securityContext.runAsUser
+      targetPath: .securityContext.runAsUser
+    - sourcePath: .registry.securityContext.fsGroup
+      targetPath: .securityContext.fsGroup
+    - sourcePath: .registry.securityContext.runAsGroup
+      targetPath: .securityContext.runAsGroup
+    schemaValidation: true
+  images:
+  - docker.io/library/registry:3.1.2
+  - docker.io/alpine/socat:1.8.1.3
+  stateAccess:
+  - registryCredentials
+- name: zarf-agent
+  required: true
+  charts:
+  - name: zarf-agent
+    localPath: ../v1alpha1/zarf-agent/chart
+    namespace: zarf
+    releaseName: zarf-d2db14ef40305397791454e883b26fc94ad9615d
+    templatedValuesFiles:
+    - agent/agent-state-values.yaml
+    values:
+    - sourcePath: .agent.affinity
+      targetPath: .affinity
+    - sourcePath: .agent.tolerations
+      targetPath: .tolerations
+    - sourcePath: .agent.nodeSelector
+      targetPath: .nodeSelector
+    - sourcePath: .agent.webhookAnnotations
+      targetPath: .webhookAnnotations
+    - sourcePath: .agent.mutationExclusions
+      targetPath: .mutationExclusions
+    schemaValidation: true
+  images:
+  - ghcr.io/zarf-dev/zarf/agent:v1.1.1
+  stateAccess:
+  - agentCerts
+- name: git-server
+  required: false
+  manifests:
+  - name: git-connect
+    namespace: zarf
+    files:
+    - ../v1alpha1/gitea/connect.yaml
+    template: false
+  charts:
+  - name: gitea
+    version: 12.7.0
+    url: oci://registry-1.docker.io/giteacharts/gitea
+    namespace: zarf
+    releaseName: zarf-gitea
+    valuesFiles:
+    - git-server/git-server-base-values.yaml
+    templatedValuesFiles:
+    - git-server/git-server-state-values.yaml
+    values:
+    - sourcePath: .gitServer.podSecurityContext.fsGroup
+      targetPath: .podSecurityContext.fsGroup
+    - sourcePath: .gitServer.podSecurityContext.runAsGroup
+      targetPath: .podSecurityContext.runAsGroup
+    - sourcePath: .gitServer.podSecurityContext.runAsUser
+      targetPath: .podSecurityContext.runAsUser
+    - sourcePath: .gitServer.resources
+      targetPath: .resources
+    - sourcePath: .gitServer.persistence.claimName
+      targetPath: .persistence.claimName
+    - sourcePath: .gitServer.persistence.size
+      targetPath: .persistence.size
+    - sourcePath: .gitServer.persistence.storageClass
+      targetPath: .persistence.storageClass
+    - sourcePath: .gitServer.persistence.accessModes
+      targetPath: .persistence.accessModes
+    - sourcePath: .gitServer.replicaCount
+      targetPath: .replicaCount
+    - sourcePath: .gitServer.gitea.config.service.DISABLE_REGISTRATION
+      targetPath: .gitea.config.service.DISABLE_REGISTRATION
+    - sourcePath: .gitServer.affinity
+      targetPath: .affinity
+    - sourcePath: .gitServer.tolerations
+      targetPath: .tolerations
+    - sourcePath: .gitServer.nodeSelector
+      targetPath: .nodeSelector
+    schemaValidation: true
+  images:
+  - ghcr.io/go-gitea/gitea:1.27.3-rootless
+  actions:
+    onDeploy:
+      before:
+      - mute: true
+        cmd: ./zarf internal update-gitea-pvc --pvc-name {{ .Values.gitServer.persistence.claimName }}
+        setValues:
+        - key: .gitServer.persistence.create
+          type: yaml
+        template: true
+      onSuccess:
+      - maxTotalSeconds: 60
+        maxRetries: 3
+        cmd: ./zarf internal create-read-only-gitea-user
+        description: Create the read-only Gitea user
+        template: false
+      onFailure:
+      - cmd: ./zarf internal update-gitea-pvc --rollback --pvc-name {{ .Values.gitServer.persistence.claimName }}
+        template: true
+  stateAccess:
+  - gitCredentials
+values:
+  files:
+  - k3s/k3s-values.yaml
+  - registry/registry-values.yaml
+  - agent/agent-values.yaml
+  - git-server/git-server-values.yaml
+documentation:
+  migration: MIGRATION.md
+  zarf.cli.openvex.json: ../../../.vex/zarf.cli.openvex.json
+---
+apiVersion: zarf.dev/v1beta1
+kind: ZarfInitConfig
+metadata:
+  name: init
+  description: Used to establish a new Zarf cluster
+  version: v1.1.1
+  architecture: arm64
+  preventNamespaceOverride: true
+build:
+  timestamp: Wed, 16 Dec 2026 05:35:01 +0000
+  architecture: arm64
+  version: v1.1.1
+  signed: true
+  versionRequirements:
+  - version: v0.65.0
+    reason: This package contains a chart without a version, which is only supported on v0.65.0+
+  - version: v0.78.0
+    reason: This package uses templatedValuesFiles which require v0.78.0+
+  - version: v0.88.0
+    reason: This package contains v1beta1 versioned charts whose resource filenames require v0.88.0+
+  - version: v0.88.0
+    reason: This package uses v1beta1 deployment success hooks which require v0.88.0+ to run before saving successful state
+  - version: v0.71.0
+    reason: This package contains a bundle format signature which requires Zarf v0.71.0 or later
+  provenanceFiles:
+  - checksums.txt
+  - zarf.bundle.sig
+  aggregateChecksum: 9fb9f39543509c8c88c3e2dbf8f4721463c200ce667dc4ec23c70306d02cfffb
+components:
+- name: k3s
+  optional: true
+  target:
+    os: linux
+  files:
+  - source: ../../distros/k3s/zarf-clean-k3s.sh
+    destination: /opt/zarf/zarf-clean-k3s.sh
+    executable: true
+  - source: k3s/k3s.service
+    destination: /etc/systemd/system/k3s.service
+    symlinks:
+    - /etc/systemd/system/multi-user.target.wants/k3s.service
+    enableTemplating: true
+  - source: https://github.com/k3s-io/k3s/releases/download/v1.34.3+k3s1/k3s-arm64
+    checksum: fa37b06df7ae82b46de6679a8682b6ece2adf531709bed6299086716c1038147
+    destination: /usr/sbin/k3s
+    executable: true
+    symlinks:
+    - /usr/sbin/kubectl
+    - /usr/sbin/ctr
+    - /usr/sbin/crictl
+  - source: https://github.com/k3s-io/k3s/releases/download/v1.34.3+k3s1/k3s-airgap-images-arm64.tar.zst
+    checksum: b6cb3c06f19859d3a5fba54b305097e89d2a86b5bce9e8360a46b9d2e67da565
+    destination: /var/lib/rancher/k3s/agent/images/k3s.tar.zst
+  actions:
+    onDeploy:
+      defaults:
+        retries: 5
+      before:
+      - retries: 0
+        cmd: if [ "$(uname -m)" != "aarch64" ] && [ "$(uname -m)" != "arm64" ]; then echo "this package architecture is arm64, but the target system has a different architecture. These architectures must be the same" && exit 1; fi
+        description: Check that the host architecture matches the package architecture
+      - retries: 0
+        cmd: ./zarf internal is-valid-hostname
+        description: Check if the current system has a, RFC1123 compliant hostname
+      - cmd: "[ -e /etc/redhat-release ] && systemctl disable firewalld --now || echo ''"
+        description: If running a RHEL variant, disable 'firewalld' per k3s docs
+      onSuccess:
+      - cmd: systemctl daemon-reload
+        description: Reload the system services
+      - cmd: systemctl enable k3s
+        description: Enable 'k3s' to run at system boot
+      - cmd: systemctl restart k3s
+        description: Start the 'k3s' system service
+    onRemove:
+      before:
+      - cmd: /opt/zarf/zarf-clean-k3s.sh
+        description: Remove 'k3s' from the system
+      - cmd: rm /opt/zarf/zarf-clean-k3s.sh
+        description: Remove the cleanup script
+- name: zarf-injector
+  files:
+  - source: https://github.com/zarf-dev/zarf-injector/releases/download/v0.3.0/zarf-injector-arm64
+    checksum: 7a677809accc0d3d9b1cddc8d6be07ebf0a883a1db887e50828bb3df0e824577
+    destination: "{{ .Runtime.TempDir }}/zarf-injector"
+    executable: true
+  service:
+    name: injector
+- name: zarf-seed-registry
+  charts:
+  - name: docker-registry
+    local:
+      path: ../v1alpha1/zarf-registry/chart
+    namespace: zarf
+    releaseName: zarf-docker-registry
+    valuesFiles:
+    - path: registry/registry-common-state-values.yaml
+      enableTemplating: true
+    - path: registry/seed-registry-state-values.yaml
+      enableTemplating: true
+    values:
+    - sourcePath: .registry.resources
+      targetPath: .resources
+    - sourcePath: .registry.persistence.existingClaim
+      targetPath: .persistence.existingClaim
+    - sourcePath: .registry.persistence.enabled
+      targetPath: .persistence.enabled
+    - sourcePath: .registry.persistence.size
+      targetPath: .persistence.size
+    - sourcePath: .registry.persistence.storageClass
+      targetPath: .persistence.storageClass
+    - sourcePath: .registry.persistence.accessMode
+      targetPath: .persistence.accessMode
+    - sourcePath: .registry.autoscaling.minReplicas
+      targetPath: .autoscaling.minReplicas
+    - sourcePath: .registry.autoscaling.maxReplicas
+      targetPath: .autoscaling.maxReplicas
+    - sourcePath: .registry.autoscaling.enabled
+      targetPath: .autoscaling.enabled
+    - sourcePath: .registry.caBundle
+      targetPath: .caBundle
+    - sourcePath: .registry.extraEnvVars
+      targetPath: .extraEnvVars
+    - sourcePath: .registry.opentelemetry.exporter
+      targetPath: .opentelemetry.exporter
+    - sourcePath: .registry.serviceAccount.create
+      targetPath: .serviceAccount.create
+    - sourcePath: .registry.serviceAccount.name
+      targetPath: .serviceAccount.name
+    - sourcePath: .registry.serviceAccount.annotations
+      targetPath: .serviceAccount.annotations
+    - sourcePath: .registry.affinity.enabled
+      targetPath: .affinity.enabled
+    - sourcePath: .registry.affinity.custom
+      targetPath: .affinity.custom
+    - sourcePath: .registry.tolerations
+      targetPath: .tolerations
+    - sourcePath: .registry.nodeSelector
+      targetPath: .nodeSelector
+    - sourcePath: .registry.proxy.tolerations
+      targetPath: .proxy.tolerations
+    - sourcePath: .registry.autoscaling.mapReplicasToNodes
+      targetPath: .autoscaling.mapReplicasToNodes
+    - sourcePath: .registry.autoscaling.targetCPUUtilizationPercentage
+      targetPath: .autoscaling.targetCPUUtilizationPercentage
+    - sourcePath: .registry.proxy.hostNetwork
+      targetPath: .proxy.hostNetwork
+    - sourcePath: .registry.securityContext.runAsUser
+      targetPath: .securityContext.runAsUser
+    - sourcePath: .registry.securityContext.fsGroup
+      targetPath: .securityContext.fsGroup
+    - sourcePath: .registry.securityContext.runAsGroup
+      targetPath: .securityContext.runAsGroup
+  images:
+  - name: docker.io/library/registry:3.1.2
+    id: registry
+  - name: docker.io/alpine/socat:1.8.1.3
+    id: proxy
+  service:
+    name: seed-registry
+  stateAccess:
+  - registryCredentials
+- name: zarf-registry
+  manifests:
+  - name: registry-connect
+    namespace: zarf
+    files:
+    - ../v1alpha1/zarf-registry/connect.yaml
+  - name: kep-1755-registry-annotation
+    namespace: zarf
+    files:
+    - registry/registry-configmap.yaml
+    enableTemplating: true
+  charts:
+  - name: docker-registry
+    local:
+      path: ../v1alpha1/zarf-registry/chart
+    namespace: zarf
+    releaseName: zarf-docker-registry
+    valuesFiles:
+    - path: registry/registry-common-state-values.yaml
+      enableTemplating: true
+    - path: registry/registry-state-values.yaml
+      enableTemplating: true
+    values:
+    - sourcePath: .registry.resources
+      targetPath: .resources
+    - sourcePath: .registry.persistence.existingClaim
+      targetPath: .persistence.existingClaim
+    - sourcePath: .registry.persistence.enabled
+      targetPath: .persistence.enabled
+    - sourcePath: .registry.persistence.size
+      targetPath: .persistence.size
+    - sourcePath: .registry.persistence.storageClass
+      targetPath: .persistence.storageClass
+    - sourcePath: .registry.persistence.accessMode
+      targetPath: .persistence.accessMode
+    - sourcePath: .registry.autoscaling.minReplicas
+      targetPath: .autoscaling.minReplicas
+    - sourcePath: .registry.autoscaling.maxReplicas
+      targetPath: .autoscaling.maxReplicas
+    - sourcePath: .registry.autoscaling.enabled
+      targetPath: .autoscaling.enabled
+    - sourcePath: .registry.caBundle
+      targetPath: .caBundle
+    - sourcePath: .registry.extraEnvVars
+      targetPath: .extraEnvVars
+    - sourcePath: .registry.opentelemetry.exporter
+      targetPath: .opentelemetry.exporter
+    - sourcePath: .registry.serviceAccount.create
+      targetPath: .serviceAccount.create
+    - sourcePath: .registry.serviceAccount.name
+      targetPath: .serviceAccount.name
+    - sourcePath: .registry.serviceAccount.annotations
+      targetPath: .serviceAccount.annotations
+    - sourcePath: .registry.affinity.enabled
+      targetPath: .affinity.enabled
+    - sourcePath: .registry.affinity.custom
+      targetPath: .affinity.custom
+    - sourcePath: .registry.tolerations
+      targetPath: .tolerations
+    - sourcePath: .registry.nodeSelector
+      targetPath: .nodeSelector
+    - sourcePath: .registry.proxy.tolerations
+      targetPath: .proxy.tolerations
+    - sourcePath: .registry.autoscaling.mapReplicasToNodes
+      targetPath: .autoscaling.mapReplicasToNodes
+    - sourcePath: .registry.autoscaling.targetCPUUtilizationPercentage
+      targetPath: .autoscaling.targetCPUUtilizationPercentage
+    - sourcePath: .registry.proxy.hostNetwork
+      targetPath: .proxy.hostNetwork
+    - sourcePath: .registry.securityContext.runAsUser
+      targetPath: .securityContext.runAsUser
+    - sourcePath: .registry.securityContext.fsGroup
+      targetPath: .securityContext.fsGroup
+    - sourcePath: .registry.securityContext.runAsGroup
+      targetPath: .securityContext.runAsGroup
+  images:
+  - name: docker.io/library/registry:3.1.2
+    id: registry
+  - name: docker.io/alpine/socat:1.8.1.3
+    id: proxy
+  service:
+    name: registry
+  stateAccess:
+  - registryCredentials
+- name: zarf-agent
+  charts:
+  - name: zarf-agent
+    local:
+      path: ../v1alpha1/zarf-agent/chart
+    namespace: zarf
+    releaseName: zarf-d2db14ef40305397791454e883b26fc94ad9615d
+    valuesFiles:
+    - path: agent/agent-state-values.yaml
+      enableTemplating: true
+    values:
+    - sourcePath: .agent.affinity
+      targetPath: .affinity
+    - sourcePath: .agent.tolerations
+      targetPath: .tolerations
+    - sourcePath: .agent.nodeSelector
+      targetPath: .nodeSelector
+    - sourcePath: .agent.webhookAnnotations
+      targetPath: .webhookAnnotations
+    - sourcePath: .agent.mutationExclusions
+      targetPath: .mutationExclusions
+  images:
+  - name: ghcr.io/zarf-dev/zarf/agent:v1.1.1
+    id: agent
+    source: registry
+  service:
+    name: agent
+  stateAccess:
+  - agentCerts
+- name: git-server
+  optional: true
+  manifests:
+  - name: git-connect
+    namespace: zarf
+    files:
+    - ../v1alpha1/gitea/connect.yaml
+  charts:
+  - name: gitea
+    oci:
+      url: oci://registry-1.docker.io/giteacharts/gitea
+      ref:
+        tag: 12.7.0
+    namespace: zarf
+    releaseName: zarf-gitea
+    valuesFiles:
+    - path: git-server/git-server-base-values.yaml
+    - path: git-server/git-server-state-values.yaml
+      enableTemplating: true
+    values:
+    - sourcePath: .gitServer.podSecurityContext.fsGroup
+      targetPath: .podSecurityContext.fsGroup
+    - sourcePath: .gitServer.podSecurityContext.runAsGroup
+      targetPath: .podSecurityContext.runAsGroup
+    - sourcePath: .gitServer.podSecurityContext.runAsUser
+      targetPath: .podSecurityContext.runAsUser
+    - sourcePath: .gitServer.resources
+      targetPath: .resources
+    - sourcePath: .gitServer.persistence.claimName
+      targetPath: .persistence.claimName
+    - sourcePath: .gitServer.persistence.size
+      targetPath: .persistence.size
+    - sourcePath: .gitServer.persistence.storageClass
+      targetPath: .persistence.storageClass
+    - sourcePath: .gitServer.persistence.accessModes
+      targetPath: .persistence.accessModes
+    - sourcePath: .gitServer.replicaCount
+      targetPath: .replicaCount
+    - sourcePath: .gitServer.gitea.config.service.DISABLE_REGISTRATION
+      targetPath: .gitea.config.service.DISABLE_REGISTRATION
+    - sourcePath: .gitServer.affinity
+      targetPath: .affinity
+    - sourcePath: .gitServer.tolerations
+      targetPath: .tolerations
+    - sourcePath: .gitServer.nodeSelector
+      targetPath: .nodeSelector
+  images:
+  - name: ghcr.io/go-gitea/gitea:1.27.3-rootless
+    id: git-server
+  actions:
+    onDeploy:
+      before:
+      - silent: true
+        cmd: ./zarf internal update-gitea-pvc --pvc-name {{ .Values.gitServer.persistence.claimName }}
+        setValues:
+        - key: .gitServer.persistence.create
+          type: yaml
+        enableTemplating: true
+      onSuccess:
+      - maxTotalSeconds: 60
+        retries: 3
+        cmd: ./zarf internal create-read-only-gitea-user
+        description: Create the read-only Gitea user
+      onFailure:
+      - cmd: ./zarf internal update-gitea-pvc --rollback --pvc-name {{ .Values.gitServer.persistence.claimName }}
+        enableTemplating: true
+  service:
+    name: git-server
+  stateAccess:
+  - gitCredentials
+values:
+  files:
+  - k3s/k3s-values.yaml
+  - registry/registry-values.yaml
+  - agent/agent-values.yaml
+  - git-server/git-server-values.yaml
+attachments:
+  migration: MIGRATION.md
+  zarf.cli.openvex.json: ../../../.vex/zarf.cli.openvex.json

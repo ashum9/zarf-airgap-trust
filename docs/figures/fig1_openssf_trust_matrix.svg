@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="694" viewBox="0 0 1240 694">
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; }
+    .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12.5px; }
+    .th { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+    .cell { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; }
+    .pill { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; }
+    .foot { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; }
+  </style>
+  <rect x="0" y="0" width="1240" height="694" rx="10" fill="#FAFAF8" stroke="#E2E0D8" stroke-width="1"/>
+  <text x="28" y="38" class="title" fill="#18181B">Live OpenSSF &amp; Zarf v1.1.1 Offline Supply-Chain Evidence Matrix</text>
+  <text x="28" y="60" class="sub" fill="#52525B">Pure-Go sigstore-go v1.3.0 verification under panicking air-gap PoisonTransport (0 outbound HTTP) | 21/21 bundles verified across 11 live targets</text>
+  <rect x="20" y="80" width="1200" height="32" rx="5" fill="#F1EFEA"/>
+  <text x="28" y="100" class="th" fill="#3F3F46">TARGET RELEASE</text>
+  <text x="330" y="100" class="th" fill="#3F3F46">TRUST METHOD</text>
+  <text x="468" y="100" class="th" fill="#3F3F46">REFERRER API</text>
+  <text x="596" y="100" class="th" fill="#3F3F46">SCOPE</text>
+  <text x="698" y="100" class="th" fill="#3F3F46">RFC3161 TSA</text>
+  <text x="804" y="100" class="th" fill="#3F3F46">ATTESTATIONS</text>
+  <text x="956" y="100" class="th" fill="#3F3F46">OFFLINE SIGSTORE-GO</text>
+  <text x="1132" y="100" class="th" fill="#3F3F46">BUNDLES</text>
+  <rect x="20" y="126" width="1200" height="44" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="144" class="cell" font-weight="600" fill="#18181B">zarf-dev/zarf (agent)</text>
+  <text x="28" y="160" class="mono" fill="#71717A">zarf-dev/zarf/agent:v1.1.1</text>
+  <text x="330" y="152" class="cell" fill="#27272A">Static/KMS Key</text>
+  <text x="468" y="152" class="mono" fill="#B91C1C">404 + empty-trap</text>
+  <rect x="596" y="138" width="86" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="639" y="152" text-anchor="middle" class="pill" fill="#92400E">Index only</text>
+  <rect x="698" y="138" width="90" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="743" y="152" text-anchor="middle" class="pill" fill="#166534">RFC3161</text>
+  <text x="804" y="152" class="mono" fill="#3F3F46">unsig-BK(2)</text>
+  <rect x="956" y="138" width="152" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1032" y="152" text-anchor="middle" class="pill" fill="#166534">VERIFIED (0 HTTP)</text>
+  <text x="1148" y="152" class="mono" font-weight="700" fill="#18181B">1 / 1</text>
+  <rect x="20" y="170" width="1200" height="44" fill="#F7F6F2" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="188" class="cell" font-weight="600" fill="#18181B">zarf-dev/zarf (init v1alpha1)</text>
+  <text x="28" y="204" class="mono" fill="#71717A">zarf-dev/packages/init:v1.1.1</text>
+  <text x="330" y="196" class="cell" fill="#27272A">Fulcio Keyless</text>
+  <text x="468" y="196" class="mono" fill="#0369A1">OCI layer</text>
+  <rect x="596" y="182" width="86" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="639" y="196" text-anchor="middle" class="pill" fill="#166534">Per-Arch</text>
+  <rect x="698" y="182" width="90" height="20" rx="10" fill="#F4F4F5"/>
+  <text x="743" y="196" text-anchor="middle" class="pill" fill="#52525B">0 TSA</text>
+  <text x="804" y="196" class="mono" fill="#3F3F46">Sig only</text>
+  <rect x="956" y="182" width="152" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1032" y="196" text-anchor="middle" class="pill" fill="#166534">VERIFIED (0 HTTP)</text>
+  <text x="1148" y="196" class="mono" font-weight="700" fill="#18181B">2 / 2</text>
+  <rect x="20" y="214" width="1200" height="44" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="232" class="cell" font-weight="600" fill="#18181B">zarf-dev/zarf (init v1beta1)</text>
+  <text x="28" y="248" class="mono" fill="#71717A">zarf-dev/packages/v1beta1/init:v1.1.1</text>
+  <text x="330" y="240" class="cell" fill="#27272A">Fulcio Keyless</text>
+  <text x="468" y="240" class="mono" fill="#0369A1">OCI layer</text>
+  <rect x="596" y="226" width="86" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="639" y="240" text-anchor="middle" class="pill" fill="#166534">Per-Arch</text>
+  <rect x="698" y="226" width="90" height="20" rx="10" fill="#F4F4F5"/>
+  <text x="743" y="240" text-anchor="middle" class="pill" fill="#52525B">0 TSA</text>
+  <text x="804" y="240" class="mono" fill="#3F3F46">Sig only</text>
+  <rect x="956" y="226" width="152" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1032" y="240" text-anchor="middle" class="pill" fill="#166534">VERIFIED (0 HTTP)</text>
+  <text x="1148" y="240" class="mono" font-weight="700" fill="#18181B">2 / 2</text>
+  <rect x="20" y="258" width="1200" height="44" fill="#F7F6F2" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="276" class="cell" font-weight="600" fill="#18181B">zarf-dev/zarf (init component)</text>
+  <text x="28" y="292" class="mono" fill="#71717A">zarf-dev/components/init/zarf-agent:v1.1.1</text>
+  <text x="330" y="284" class="cell" fill="#27272A">Fulcio Keyless</text>
+  <text x="468" y="284" class="mono" fill="#B45309">404 -&gt; fallback</text>
+  <rect x="596" y="270" width="86" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="639" y="284" text-anchor="middle" class="pill" fill="#166534">Single</text>
+  <rect x="698" y="270" width="90" height="20" rx="10" fill="#F4F4F5"/>
+  <text x="743" y="284" text-anchor="middle" class="pill" fill="#52525B">0 TSA</text>
+  <text x="804" y="284" class="mono" fill="#3F3F46">Sig only</text>
+  <rect x="956" y="270" width="152" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1032" y="284" text-anchor="middle" class="pill" fill="#166534">VERIFIED (0 HTTP)</text>
+  <text x="1148" y="284" class="mono" font-weight="700" fill="#18181B">1 / 1</text>
+  <rect x="20" y="302" width="1200" height="44" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="320" class="cell" font-weight="600" fill="#18181B">ossf/oss-crs-actions (runner)</text>
+  <text x="28" y="336" class="mono" fill="#71717A">ossf/oss-crs-runner:latest</text>
+  <text x="330" y="328" class="cell" fill="#27272A">Fulcio Keyless</text>
+  <text x="468" y="328" class="mono" fill="#B45309">404 -&gt; fallback</text>
+  <rect x="596" y="314" width="86" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="639" y="328" text-anchor="middle" class="pill" fill="#166534">Single</text>
+  <rect x="698" y="314" width="90" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="743" y="328" text-anchor="middle" class="pill" fill="#166534">RFC3161</text>
+  <text x="804" y="328" class="mono" fill="#3F3F46">SLSA+SPDX</text>
+  <rect x="956" y="314" width="152" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1032" y="328" text-anchor="middle" class="pill" fill="#166534">VERIFIED (0 HTTP)</text>
+  <text x="1148" y="328" class="mono" font-weight="700" fill="#18181B">3 / 3</text>
+  <rect x="20" y="346" width="1200" height="44" fill="#F7F6F2" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="364" class="cell" font-weight="600" fill="#18181B">ossf/scorecard</text>
+  <text x="28" y="380" class="mono" fill="#71717A">ossf/scorecard:v5.7.0</text>
+  <text x="330" y="372" class="cell" fill="#27272A">Fulcio Keyless</text>
+  <text x="468" y="372" class="mono" fill="#B45309">404 -&gt; fallback</text>
+  <rect x="596" y="358" width="86" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="639" y="372" text-anchor="middle" class="pill" fill="#92400E">Index only</text>
+  <rect x="698" y="358" width="90" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="743" y="372" text-anchor="middle" class="pill" fill="#166534">RFC3161</text>
+  <text x="804" y="372" class="mono" fill="#3F3F46">Sig only</text>
+  <rect x="956" y="358" width="152" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1032" y="372" text-anchor="middle" class="pill" fill="#166534">VERIFIED (0 HTTP)</text>
+  <text x="1148" y="372" class="mono" font-weight="700" fill="#18181B">1 / 1</text>
+  <rect x="20" y="390" width="1200" height="44" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="408" class="cell" font-weight="600" fill="#18181B">sigstore/cosign</text>
+  <text x="28" y="424" class="mono" fill="#71717A">sigstore/cosign/cosign:v3.1.6</text>
+  <text x="330" y="416" class="cell" fill="#27272A">Keyless + KMS</text>
+  <text x="468" y="416" class="mono" fill="#B45309">404 -&gt; fallback</text>
+  <rect x="596" y="402" width="86" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="639" y="416" text-anchor="middle" class="pill" fill="#166534">Per-Arch</text>
+  <rect x="698" y="402" width="90" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="743" y="416" text-anchor="middle" class="pill" fill="#166534">RFC3161</text>
+  <text x="804" y="416" class="mono" fill="#3F3F46">Sig only</text>
+  <rect x="956" y="402" width="152" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1032" y="416" text-anchor="middle" class="pill" fill="#166534">VERIFIED (0 HTTP)</text>
+  <text x="1148" y="416" class="mono" font-weight="700" fill="#18181B">6 / 6</text>
+  <rect x="20" y="434" width="1200" height="44" fill="#F7F6F2" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="452" class="cell" font-weight="600" fill="#18181B">sigstore/rekor (server)</text>
+  <text x="28" y="468" class="mono" fill="#71717A">sigstore/rekor/rekor-server:v1.6.6</text>
+  <text x="330" y="460" class="cell" fill="#27272A">Keyless + KMS</text>
+  <text x="468" y="460" class="mono" fill="#B45309">404 -&gt; fallback</text>
+  <rect x="596" y="446" width="86" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="639" y="460" text-anchor="middle" class="pill" fill="#92400E">Index only</text>
+  <rect x="698" y="446" width="90" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="743" y="460" text-anchor="middle" class="pill" fill="#92400E">Mixed (1/2)</text>
+  <text x="804" y="460" class="mono" fill="#3F3F46">SLSA+unsig-BK(2)</text>
+  <rect x="956" y="446" width="152" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1032" y="460" text-anchor="middle" class="pill" fill="#166534">VERIFIED (0 HTTP)</text>
+  <text x="1148" y="460" class="mono" font-weight="700" fill="#18181B">2 / 2</text>
+  <rect x="20" y="478" width="1200" height="44" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="496" class="cell" font-weight="600" fill="#18181B">guacsec/guac</text>
+  <text x="28" y="512" class="mono" fill="#71717A">guacsec/guac:v1.1.0</text>
+  <text x="330" y="504" class="cell" fill="#27272A">Fulcio Keyless</text>
+  <text x="468" y="504" class="mono" fill="#B91C1C">404 + empty-trap</text>
+  <rect x="596" y="490" width="86" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="639" y="504" text-anchor="middle" class="pill" fill="#166534">Per-Arch</text>
+  <rect x="698" y="490" width="90" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="743" y="504" text-anchor="middle" class="pill" fill="#166534">RFC3161</text>
+  <text x="804" y="504" class="mono" fill="#3F3F46">unsig.sbom</text>
+  <rect x="956" y="490" width="152" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1032" y="504" text-anchor="middle" class="pill" fill="#166534">VERIFIED (0 HTTP)</text>
+  <text x="1148" y="504" class="mono" font-weight="700" fill="#18181B">3 / 3</text>
+  <rect x="20" y="522" width="1200" height="44" fill="#F7F6F2" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="540" class="cell" font-weight="600" fill="#18181B">google/osv-scanner</text>
+  <text x="28" y="556" class="mono" fill="#71717A">google/osv-scanner:v2.8.0</text>
+  <text x="330" y="548" class="cell" fill="#27272A">Unsigned (Ctrl)</text>
+  <text x="468" y="548" class="mono" fill="#71717A">404 (none)</text>
+  <rect x="596" y="534" width="86" height="20" rx="10" fill="#FEE2E2"/>
+  <text x="639" y="548" text-anchor="middle" class="pill" fill="#991B1B">Unsigned</text>
+  <rect x="698" y="534" width="90" height="20" rx="10" fill="#F4F4F5"/>
+  <text x="743" y="548" text-anchor="middle" class="pill" fill="#52525B">0 TSA</text>
+  <text x="804" y="548" class="mono" fill="#3F3F46">unsig-BK(2)</text>
+  <rect x="956" y="534" width="152" height="20" rx="10" fill="#FEE2E2"/>
+  <text x="1032" y="548" text-anchor="middle" class="pill" fill="#991B1B">UNSIGNED CTRL</text>
+  <text x="1148" y="548" class="mono" font-weight="700" fill="#18181B">0 / 0</text>
+  <rect x="20" y="566" width="1200" height="44" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="584" class="cell" font-weight="600" fill="#18181B">fluxcd/source-controller</text>
+  <text x="28" y="600" class="mono" fill="#71717A">fluxcd/source-controller:v1.5.0</text>
+  <text x="330" y="592" class="cell" fill="#27272A">Legacy .sig/.att</text>
+  <text x="468" y="592" class="mono" fill="#71717A">404 (none)</text>
+  <rect x="596" y="578" width="86" height="20" rx="10" fill="#E0E7FF"/>
+  <text x="639" y="592" text-anchor="middle" class="pill" fill="#3730A3">Legacy .sig</text>
+  <rect x="698" y="578" width="90" height="20" rx="10" fill="#F4F4F5"/>
+  <text x="743" y="592" text-anchor="middle" class="pill" fill="#52525B">0 TSA</text>
+  <text x="804" y="592" class="mono" fill="#3F3F46">unsig-BK(3)</text>
+  <rect x="956" y="578" width="152" height="20" rx="10" fill="#E0E7FF"/>
+  <text x="1032" y="592" text-anchor="middle" class="pill" fill="#3730A3">LEGACY SET-ONLY</text>
+  <text x="1148" y="592" class="mono" font-weight="700" fill="#18181B">0 / 0</text>
+  <text x="28" y="644" class="foot" fill="#52525B">Source: results/offline_verification_report.json | TrustedRoot: zarf_v1.1.1_embedded_trusted_root.json | AirGap PoisonTransport outbound HTTP blocked: 0</text>
+  <text x="28" y="662" class="foot" fill="#71717A">Note: GHCR returned HTTP 404 on /v2/&lt;repo&gt;/referrers/&lt;digest&gt; for all 11 targets; empty-trap marks fallback descriptors advertising application/vnd.oci.empty.v1+json.</text>
+</svg>

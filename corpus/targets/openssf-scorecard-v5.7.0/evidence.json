@@ -1,0 +1,67 @@
+{
+  "spec": {
+    "id": "openssf-scorecard-v5.7.0",
+    "project": "ossf/scorecard",
+    "ecosystem": "OpenSSF",
+    "reference": "ghcr.io/ossf/scorecard:v5.7.0",
+    "kind": "image",
+    "description": "OpenSSF Scorecard v5.7.0 (Fulcio keyless Bundle v0.3 index-only + TSA; platform children unsigned)",
+    "preferredArch": "amd64"
+  },
+  "harvestedAt": "2026-12-17T09:47:11.637441Z",
+  "registry": "ghcr.io",
+  "repository": "ossf/scorecard",
+  "tag": "v5.7.0",
+  "rootDigest": "sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f",
+  "rootMediaType": "application/vnd.oci.image.index.v1+json",
+  "rootSize": 810,
+  "rootManifestFile": "root_manifest.json",
+  "isMultiArchIndex": true,
+  "nativeReferrersHTTP": 404,
+  "fallbackTagUsed": true,
+  "platforms": [
+    {
+      "os": "linux",
+      "architecture": "amd64",
+      "digest": "sha256:69be4ad686d1657180888c516cb2561327b6a63a1ddc58937920e058a2451d37",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 1417,
+      "manifestFile": "platform_linux_amd64_manifest.json",
+      "totalLayerBytes": 35292284
+    },
+    {
+      "os": "linux",
+      "architecture": "arm64",
+      "digest": "sha256:3932657742a6d207ee07376c77b45d90b5af9435c730ab904ff4f3832c27c3dd",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 1417,
+      "manifestFile": "platform_linux_arm64_manifest.json",
+      "totalLayerBytes": 31878622
+    }
+  ],
+  "indexReferrers": [
+    {
+      "subjectDigest": "sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f",
+      "subjectScope": "index",
+      "manifestDigest": "sha256:17f862c9859feda0824288fd777cfca28d4341c87f7aac866a37813952a1d102",
+      "manifestSize": 1013,
+      "indexClaimedArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "orasEmptyTypeTrap": false,
+      "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "blobDigest": "sha256:3cdb79145e3175ff55e55a065c7152c2b1352603b0966a619ffcaa0594fd5a4f",
+      "blobSize": 10415,
+      "bundleFile": "index_ref_00_bundle.json",
+      "manifestFile": "index_ref_00_manifest.json",
+      "annotations": {
+        "dev.sigstore.bundle.content": "dsse-envelope",
+        "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+        "org.opencontainers.image.created": "2026-11-19T03:24:42Z"
+      },
+      "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+      "isSigstoreBundle": true
+    }
+  ],
+  "totalAllArchImageBytes": 67170906,
+  "singleArchImageBytes": 35292284
+}

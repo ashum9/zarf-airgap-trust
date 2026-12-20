@@ -1,0 +1,214 @@
+{
+  "spec": {
+    "id": "sigstore-cosign-v3.1.6",
+    "project": "sigstore/cosign",
+    "ecosystem": "Sigstore",
+    "reference": "ghcr.io/sigstore/cosign/cosign:v3.1.6",
+    "kind": "image",
+    "description": "Sigstore Cosign v3.1.6 (gold-standard dual-root Google OIDC + GCP KMS signed on index AND every platform manifest)",
+    "preferredArch": "amd64"
+  },
+  "harvestedAt": "2026-12-17T09:47:19.11867Z",
+  "registry": "ghcr.io",
+  "repository": "sigstore/cosign/cosign",
+  "tag": "v3.1.6",
+  "rootDigest": "sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769",
+  "rootMediaType": "application/vnd.oci.image.index.v1+json",
+  "rootSize": 1895,
+  "rootManifestFile": "root_manifest.json",
+  "isMultiArchIndex": true,
+  "nativeReferrersHTTP": 404,
+  "fallbackTagUsed": true,
+  "platforms": [
+    {
+      "os": "linux",
+      "architecture": "amd64",
+      "digest": "sha256:513fd126c4287646111bd8e40c52ec2f49d81e7a1021ee09cef3e456c359812e",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2874,
+      "manifestFile": "platform_linux_amd64_manifest.json",
+      "totalLayerBytes": 67792345,
+      "referrers": [
+        {
+          "subjectDigest": "sha256:513fd126c4287646111bd8e40c52ec2f49d81e7a1021ee09cef3e456c359812e",
+          "subjectScope": "platform:linux/amd64",
+          "manifestDigest": "sha256:f9c89b9e2e666b985f37c84b18833191f94f87f46bb0b3a5f368ac8085337641",
+          "manifestSize": 1016,
+          "indexClaimedArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "orasEmptyTypeTrap": false,
+          "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "blobDigest": "sha256:24abf8b1d54d33ebc1035010f268b31a7a2eed658b75b161f14f264476f4a83e",
+          "blobSize": 4533,
+          "bundleFile": "plat_linux_amd64_ref_00_bundle.json",
+          "manifestFile": "plat_linux_amd64_ref_00_manifest.json",
+          "annotations": {
+            "dev.sigstore.bundle.content": "dsse-envelope",
+            "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+            "org.opencontainers.image.created": "2026-11-25T21:57:55Z"
+          },
+          "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+          "isSigstoreBundle": true
+        },
+        {
+          "subjectDigest": "sha256:513fd126c4287646111bd8e40c52ec2f49d81e7a1021ee09cef3e456c359812e",
+          "subjectScope": "platform:linux/amd64",
+          "manifestDigest": "sha256:f9f15f487769a55de5189ca8a2566f34f5aa1651ab66a045080fa2ff56c6c366",
+          "manifestSize": 1016,
+          "indexClaimedArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "orasEmptyTypeTrap": false,
+          "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "blobDigest": "sha256:9b0b3ba1d776c8d9100eadefec34caf9c62a22a42ec00e52c40f8a07c9bc4adb",
+          "blobSize": 7307,
+          "bundleFile": "plat_linux_amd64_ref_01_bundle.json",
+          "manifestFile": "plat_linux_amd64_ref_01_manifest.json",
+          "annotations": {
+            "dev.sigstore.bundle.content": "dsse-envelope",
+            "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+            "org.opencontainers.image.created": "2026-11-25T21:58:26Z"
+          },
+          "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+          "isSigstoreBundle": true
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "architecture": "arm",
+      "variant": "v7",
+      "digest": "sha256:dce4cae0f63ab53706046ac9406211b51d962703d896b35c79815544ef5bf7a5",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2874,
+      "manifestFile": "platform_linux_arm_v7_manifest.json",
+      "totalLayerBytes": 63189856
+    },
+    {
+      "os": "linux",
+      "architecture": "arm64",
+      "variant": "v8",
+      "digest": "sha256:1a3da5b8a0f9669d3a5758b598cfbe17e0a478163babfe713ed9f48187de78dd",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2874,
+      "manifestFile": "platform_linux_arm64_v8_manifest.json",
+      "totalLayerBytes": 61733410,
+      "referrers": [
+        {
+          "subjectDigest": "sha256:1a3da5b8a0f9669d3a5758b598cfbe17e0a478163babfe713ed9f48187de78dd",
+          "subjectScope": "platform:linux/arm64",
+          "manifestDigest": "sha256:8c3191fd3459531ebab366085a0a4abb56b54b2db2bd1835d471cd901d15334b",
+          "manifestSize": 1016,
+          "indexClaimedArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "orasEmptyTypeTrap": false,
+          "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "blobDigest": "sha256:add507c134da7a8d97b7d0e17c89311642215fa787c8468cff553542684e13ee",
+          "blobSize": 7055,
+          "bundleFile": "plat_linux_arm64_v8_ref_00_bundle.json",
+          "manifestFile": "plat_linux_arm64_v8_ref_00_manifest.json",
+          "annotations": {
+            "dev.sigstore.bundle.content": "dsse-envelope",
+            "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+            "org.opencontainers.image.created": "2026-11-25T21:58:30Z"
+          },
+          "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+          "isSigstoreBundle": true
+        },
+        {
+          "subjectDigest": "sha256:1a3da5b8a0f9669d3a5758b598cfbe17e0a478163babfe713ed9f48187de78dd",
+          "subjectScope": "platform:linux/arm64",
+          "manifestDigest": "sha256:e65fb9e8797a6f52e31f97cbd4f9c2cb8beb3a6282385546cd94462599ab4d9b",
+          "manifestSize": 1016,
+          "indexClaimedArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "orasEmptyTypeTrap": false,
+          "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "blobDigest": "sha256:3ce8f42c75efe8022c62c11397f5732509748df8867c3be9f010a38d5f3adfe8",
+          "blobSize": 4537,
+          "bundleFile": "plat_linux_arm64_v8_ref_01_bundle.json",
+          "manifestFile": "plat_linux_arm64_v8_ref_01_manifest.json",
+          "annotations": {
+            "dev.sigstore.bundle.content": "dsse-envelope",
+            "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+            "org.opencontainers.image.created": "2026-11-25T21:57:59Z"
+          },
+          "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+          "isSigstoreBundle": true
+        }
+      ]
+    },
+    {
+      "os": "linux",
+      "architecture": "ppc64le",
+      "digest": "sha256:54a38aa30fd7e50e636acc8717692526a31e1fe4fdc7ee1dc743e21bd9429490",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2874,
+      "manifestFile": "platform_linux_ppc64le_manifest.json",
+      "totalLayerBytes": 62491401
+    },
+    {
+      "os": "linux",
+      "architecture": "riscv64",
+      "digest": "sha256:31612de1931f341a83a43737beb235b040b279fdc2ef7af18c40b74135f851a4",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2874,
+      "manifestFile": "platform_linux_riscv64_manifest.json",
+      "totalLayerBytes": 64303794
+    },
+    {
+      "os": "linux",
+      "architecture": "s390x",
+      "digest": "sha256:259653be2487a8ffbcc8dbb9dcb13ee7c01ecb5a0034243b1d72554e8cec9ab7",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 2874,
+      "manifestFile": "platform_linux_s390x_manifest.json",
+      "totalLayerBytes": 67311807
+    }
+  ],
+  "indexReferrers": [
+    {
+      "subjectDigest": "sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769",
+      "subjectScope": "index",
+      "manifestDigest": "sha256:49e688a8b22fa48bdff50e4ab7ba379daf2f1016c66b4045d4a18b8f908914d9",
+      "manifestSize": 1013,
+      "indexClaimedArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "orasEmptyTypeTrap": false,
+      "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "blobDigest": "sha256:baadab9a7f51222e333e9bbb61be42d33d8d2f596a1b5526047483df3cb650b0",
+      "blobSize": 7207,
+      "bundleFile": "index_ref_00_bundle.json",
+      "manifestFile": "index_ref_00_manifest.json",
+      "annotations": {
+        "dev.sigstore.bundle.content": "dsse-envelope",
+        "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+        "org.opencontainers.image.created": "2026-11-25T21:58:22Z"
+      },
+      "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+      "isSigstoreBundle": true
+    },
+    {
+      "subjectDigest": "sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769",
+      "subjectScope": "index",
+      "manifestDigest": "sha256:f57cc7df2484ea1c19cf72404a732b6174c3d88160f915795f4456655eb0c200",
+      "manifestSize": 1013,
+      "indexClaimedArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "orasEmptyTypeTrap": false,
+      "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "blobDigest": "sha256:dc08f4612cd0fe0aa59a4b30976a420b2709d67e8c4536f6c6840f816bf22417",
+      "blobSize": 4777,
+      "bundleFile": "index_ref_01_bundle.json",
+      "manifestFile": "index_ref_01_manifest.json",
+      "annotations": {
+        "dev.sigstore.bundle.content": "dsse-envelope",
+        "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+        "org.opencontainers.image.created": "2026-11-25T21:57:51Z"
+      },
+      "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+      "isSigstoreBundle": true
+    }
+  ],
+  "totalAllArchImageBytes": 386822613,
+  "singleArchImageBytes": 67792345
+}

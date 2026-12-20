@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-17T09:47:55.83455Z",
+  "totalControls": 12,
+  "passedControls": 12,
+  "airGapEnforced": true,
+  "outboundHTTPBlocked": 0,
+  "cases": [
+    {
+      "id": "NC-01",
+      "name": "1-bit artifact digest flip (zarf.yaml)",
+      "category": "Digest",
+      "targetSource": "zarf-init-v1beta1-v1.1.1",
+      "zarfIssueRef": "ZEP-0053",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "failed to verify signature: artifact does not match digest"
+    },
+    {
+      "id": "NC-02",
+      "name": "Zarf #5743 documented SAN mismatch (release.yml vs v1beta1)",
+      "category": "Identity/OID",
+      "targetSource": "zarf-init-v1beta1-v1.1.1",
+      "zarfIssueRef": "zarf#5743",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value \"https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs..."
+    },
+    {
+      "id": "NC-03",
+      "name": "Reusable-workflow source_repository_ref OID spoof guard",
+      "category": "Identity/OID",
+      "targetSource": "zarf-init-v1beta1-v1.1.1",
+      "zarfIssueRef": "zarf#5743 (OID .1.14)",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SourceRepositoryRef to be \"refs/tags/v9.9.9-expected-release\", got \"refs/tags/..."
+    },
+    {
+      "id": "NC-04",
+      "name": "Wrong OIDC issuer (Google vs GitHub Actions)",
+      "category": "Identity/OID",
+      "targetSource": "openssf-scorecard-v5.7.0",
+      "zarfIssueRef": "zarf#4899",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "failed to verify certificate identity: no matching CertificateIdentity found, last error: expected issuer value \"https://accounts.google.com\", got \"https://token.actions.githubu..."
+    },
+    {
+      "id": "NC-05",
+      "name": "Wrong static/KMS key (rekor repo stale cosign.pub vs GCP KMS)",
+      "category": "Key",
+      "targetSource": "sigstore-rekor-server-v1.6.6",
+      "zarfIssueRef": "Deliverable #4 (Rekor)",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "public key hint mismatch: bundle hint=rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748= vs configured rekor_repo_stale_cosign.pub hint=NNAZfINKAoKB179OAVRQysVjVTd+nEEuj8M98HqKMc0= | ..."
+    },
+    {
+      "id": "NC-06",
+      "name": "Stripped Rekor tlog \u0026 TSA (no verified observer timestamp)",
+      "category": "Rekor/TSA",
+      "targetSource": "zarf-init-v1beta1-v1.1.1",
+      "zarfIssueRef": "ZEP-0053",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "failed to verify timestamps: threshold not met for verified signed \u0026 log entry integrated timestamps: 0 \u003c 1; error: %!w(\u003cnil\u003e)"
+    },
+    {
+      "id": "NC-07",
+      "name": "Corrupted Rekor Merkle inclusion proof (valid SET kept)",
+      "category": "Rekor/TSA",
+      "targetSource": "openssf-oss-crs-runner-latest",
+      "zarfIssueRef": "ZEP-0053",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "failed to verify log inclusion: calculated root: [102 161 196 216 88 56 129 208 183 237 136 12 172 136 156 5 52 228 165 185 15 181 119 38 228 23 139 165 210 29 87 127]  does not..."
+    },
+    {
+      "id": "NC-08",
+      "name": "Missing Rekor log keyID diagnostic on stale trusted_root",
+      "category": "Rekor/TSA",
+      "targetSource": "zarf-init-v1beta1-v1.1.1",
+      "zarfIssueRef": "zarf#5823",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "rekor log keyID c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d (logIndex=4431671962) is absent from trusted_root.json (available: cf1199155bddd051268d1f16ac5c0c75c009f6fb5a63f4177f8e18d7051e3fa0); refresh trusted root or supply matching custom Rekor key (#5823)"
+    },
+    {
+      "id": "NC-09",
+      "name": "Unsigned BuildKit attestation-manifest rejected (osv-scanner)",
+      "category": "Policy",
+      "targetSource": "google-osv-scanner-v2.8.0",
+      "zarfIssueRef": "ZEP-0080",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "2 unsigned BuildKit attestation-manifests present; rejected (no Sigstore bundles found)"
+    },
+    {
+      "id": "NC-10",
+      "name": "Unmatched image glob rejected by fail-closed policy",
+      "category": "Policy",
+      "targetSource": "ghcr.io/untrusted/sidecar:v1.0.0",
+      "zarfIssueRef": "ZEP-0038 (proposals#40)",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "unmatched artifact \"ghcr.io/untrusted/sidecar:v1.0.0\" rejected by fail-closed policy (ZEP-0038)"
+    },
+    {
+      "id": "NC-11",
+      "name": "Pre-signature Build.ProvenanceFiles smuggling blocked",
+      "category": "Policy",
+      "targetSource": "synthetic-zarf-pkg",
+      "zarfIssueRef": "layout/package.go:1034",
+      "expectedOutcome": "REJECT",
+      "actualOutcome": "REJECTED",
+      "passed": true,
+      "evidence": "un-checksummed smuggled file \"components/smuggled.sh\" rejected (signatureVerified=false; Build.ProvenanceFiles cannot bypass integrity before signature verification)"
+    },
+    {
+      "id": "NC-12",
+      "name": "AWS KMS key + Rekor + TSA offline verify (0 outbound HTTP)",
+      "category": "AirGap",
+      "targetSource": "zarf-agent-v1.1.1",
+      "zarfIssueRef": "cosign.go:436-448",
+      "expectedOutcome": "PASS_OFFLINE",
+      "actualOutcome": "PASS_OFFLINE",
+      "passed": true,
+      "evidence": "verified=true, rekorLogIndex=4431657786, tsaCount=1, outboundHTTP=0 (PoisonTransport active)"
+    }
+  ]
+}

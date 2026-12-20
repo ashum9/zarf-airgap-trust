@@ -1,0 +1,130 @@
+# Declarative Heterogeneous Release Trust Policy (Prototype for zarf-dev/zarf#4899
+# Trusted Signers + ZEP-0038 / proposals#40 fail-closed default + #5743 Fulcio
+# source_repository_ref OID 1.3.6.1.4.1.57264.1.14 pinning).
+apiVersion: zarf.dev/v1alpha1
+kind: TrustedSignersPolicy
+defaultUnmatched: fail-closed
+trustedRootPath: corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json
+requireSCT: true
+requireTlog: true
+requireTSA: false
+
+signers:
+  - name: zarf-v1.1.1-agent-kms
+    matchRef: "ghcr.io/zarf-dev/zarf/agent:v1.1.1"
+    method: key
+    publicKeyPath: corpus/trust_roots/zarf_agent_cosign.pub
+    publicKeyHint: "Yb7JFJqVtp+Z9G3YD/oB/C/vR4IGxpNfmzoqhJLImJw="
+    requireTlog: true
+    requireTSA: true
+    notes: "Signed by AWS KMS RSA-4096 (zarf.dev/cosign.pub) at multi-arch index digest only; proves offline key+Rekor+TSA verify without Zarf cosign.go:436 network TUF fetch."
+
+  - name: zarf-v1.1.1-init-v1alpha1
+    matchRef: "ghcr.io/zarf-dev/packages/init:v1.1.1"
+    method: keyless
+    certificateIssuer: "https://token.actions.githubusercontent.com"
+    certificateIdentity: "https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs/tags/v1.1.1"
+    sourceRepositoryURI: "https://github.com/zarf-dev/zarf"
+    sourceRepositoryRef: "refs/tags/v1.1.1"
+    requireSCT: true
+    requireTlog: true
+    requireTSA: false
+    notes: "Deprecated v1alpha1 init package signed via release.yml; 0 RFC3161 TSA (UseSigningConfig=false); skeleton/multi unsigned."
+
+  - name: zarf-v1.1.1-init-v1beta1
+    matchRef: "ghcr.io/zarf-dev/packages/v1beta1/init:v1.1.1"
+    method: keyless
+    certificateIssuer: "https://token.actions.githubusercontent.com"
+    certificateIdentity: "https://github.com/zarf-dev/zarf/.github/workflows/publish-v1beta1-init-package.yml@refs/tags/v1.1.1"
+    sourceRepositoryURI: "https://github.com/zarf-dev/zarf"
+    sourceRepositoryRef: "refs/tags/v1.1.1"
+    requireSCT: true
+    requireTlog: true
+    requireTSA: false
+    notes: "Default v1beta1 init package signed via reusable publish-v1beta1-init-package.yml (#5743). Pins Fulcio OID 1.3.6.1.4.1.57264.1.14 (sourceRepositoryRef) to prevent branch-caller SAN spoofing."
+
+  - name: zarf-v1.1.1-init-component-agent
+    matchRef: "ghcr.io/zarf-dev/components/init/zarf-agent:v1.1.1"
+    method: keyless
+    certificateIssuer: "https://token.actions.githubusercontent.com"
+    certificateIdentity: "https://github.com/zarf-dev/zarf/.github/workflows/publish-v1beta1-init-package.yml@refs/tags/v1.1.1"
+    sourceRepositoryURI: "https://github.com/zarf-dev/zarf"
+    sourceRepositoryRef: "refs/tags/v1.1.1"
+    requireSCT: true
+    requireTlog: true
+    requireTSA: false
+    notes: "v1beta1 init component signed as OCI 1.1 fallback-tag referrer; currently undocumented in Zarf RELEASES.md."
+
+  - name: openssf-oss-crs-runner
+    matchRef: "ghcr.io/ossf/oss-crs-runner:latest"
+    method: keyless
+    certificateIssuer: "https://token.actions.githubusercontent.com"
+    certificateIdentity: "https://github.com/ossf/oss-crs-actions/.github/workflows/oss-crs-image.yaml@refs/heads/main"
+    sourceRepositoryURI: "https://github.com/ossf/oss-crs-actions"
+    sourceRepositoryRef: "refs/heads/main"
+    requireSCT: true
+    requireTlog: true
+    requireTSA: true
+    notes: "Gold-standard triple OCI 1.1 Bundle v0.3 (cosign/sign/v1 + SLSA v1 + SPDX v3) with Rekor inactive shard + RFC3161 TSA."
+
+  - name: openssf-scorecard-v5.7.0
+    matchRef: "ghcr.io/ossf/scorecard:v5.7.0"
+    method: keyless
+    certificateIssuer: "https://token.actions.githubusercontent.com"
+    certificateIdentity: "https://github.com/ossf/scorecard/.github/workflows/publishimage.yml@refs/tags/v5.7.0"
+    sourceRepositoryURI: "https://github.com/ossf/scorecard"
+    sourceRepositoryRef: "refs/tags/v5.7.0"
+    requireSCT: true
+    requireTlog: true
+    requireTSA: true
+    notes: "Index-only Fulcio keyless Bundle v0.3 + TSA; platform children unsigned (upstream Deliverable #4 candidate)."
+
+  - name: sigstore-cosign-v3.1.6-dual
+    matchRef: "ghcr.io/sigstore/cosign/cosign:v3.1.6"
+    method: dual
+    certificateIssuer: "https://accounts.google.com"
+    certificateIdentity: "keyless@projectsigstore.iam.gserviceaccount.com"
+    publicKeyPath: corpus/trust_roots/sigstore_release_cosign.pub
+    publicKeyHint: "rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748="
+    requirePerArchSigning: true
+    requireSCT: true
+    requireTlog: true
+    requireTSA: true
+    notes: "Gold-standard dual-root (Google OIDC + GCP KMS) verified on index + primary Kubernetes arches (linux/amd64, linux/arm64 of 6 arches)."
+
+  - name: sigstore-rekor-server-v1.6.6-dual
+    matchRef: "ghcr.io/sigstore/rekor/rekor-server:v1.6.6"
+    method: dual
+    certificateIssuer: "https://token.actions.githubusercontent.com"
+    certificateIdentity: "https://github.com/sigstore/rekor/.github/workflows/build_container.yml@refs/tags/v1.6.6"
+    sourceRepositoryURI: "https://github.com/sigstore/rekor"
+    sourceRepositoryRef: "refs/tags/v1.6.6"
+    publicKeyPath: corpus/trust_roots/sigstore_release_cosign.pub
+    publicKeyHint: "rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748="
+    requireSCT: true
+    requireTlog: true
+    requireTSA: false
+    notes: "Mixed roots on one image: keyless SLSA v1 (0 TSA) + GCP KMS sig (1 TSA). Repo .github/workflows/cosign.pub is stale and does not match."
+
+  - name: openssf-guac-v1.1.0
+    matchRef: "ghcr.io/guacsec/guac:v1.1.0"
+    method: keyless
+    certificateIssuer: "https://token.actions.githubusercontent.com"
+    certificateIdentity: "https://github.com/guacsec/guac/.github/workflows/release.yaml@refs/tags/v1.1.0"
+    sourceRepositoryURI: "https://github.com/guacsec/guac"
+    sourceRepositoryRef: "refs/tags/v1.1.0"
+    requirePerArchSigning: true
+    requireSCT: true
+    requireTlog: true
+    requireTSA: true
+    notes: "Signed on index + amd64 + arm64 (passes air-gap Kyverno); exhibits GHCR empty.v1+json trap and carries unsigned legacy .sbom tag."
+
+  - name: google-osv-scanner-unsigned-control
+    matchRef: "ghcr.io/google/osv-scanner:v2.8.0"
+    method: expect-unsigned
+    notes: "Negative control: zero cryptographic signatures; carries 2 unsigned BuildKit attestation-manifests."
+
+  - name: fluxcd-legacy-cosign-control
+    matchRef: "ghcr.io/fluxcd/source-controller:v1.5.0"
+    method: legacy-cosign
+    notes: "Legacy Cosign v2 control: no OCI 1.1 fallback tag (404); .sig/.att annotation bundles with Rekor SET only."

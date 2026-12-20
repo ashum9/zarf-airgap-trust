@@ -1,0 +1,67 @@
+{
+  "spec": {
+    "id": "zarf-init-v1alpha1-v1.1.1",
+    "project": "zarf-dev/zarf (init v1alpha1)",
+    "ecosystem": "Zarf",
+    "reference": "ghcr.io/zarf-dev/packages/init:v1.1.1",
+    "kind": "zarf-package",
+    "description": "Zarf v1.1.1 v1alpha1 init package (embedded zarf.bundle.sig via release.yml, 0 TSA, unsigned skeleton)",
+    "preferredArch": "amd64"
+  },
+  "harvestedAt": "2026-12-17T09:46:41.71846Z",
+  "registry": "ghcr.io",
+  "repository": "zarf-dev/packages/init",
+  "tag": "v1.1.1",
+  "rootDigest": "sha256:31d92905dd37ab99f113093c9848d47f0111e794bbed82466be9f9276a52bbc7",
+  "rootMediaType": "application/vnd.oci.image.index.v1+json",
+  "rootSize": 701,
+  "rootManifestFile": "root_manifest.json",
+  "isMultiArchIndex": true,
+  "nativeReferrersHTTP": 404,
+  "fallbackTagUsed": true,
+  "zarfEmbeddedPackages": [
+    {
+      "platform": "amd64/multi",
+      "manifestDigest": "sha256:59013cffded7fd29a4ab61499ac4b86e7b784ec497bf388d111b5975aa7469b5",
+      "manifestFile": "zarf_amd64_multi_manifest.json",
+      "zarfYAMLFile": "zarf_amd64_multi_zarf.yaml",
+      "zarfYAMLSHA256": "a39f577c1e00501c533dce7949a560b3cfc030dd68f85c0d6549d283e0a780ee",
+      "bundleSigFile": "zarf_amd64_multi_zarf.bundle.sig",
+      "checksumsFile": "zarf_amd64_multi_checksums.txt",
+      "hasBundleSig": true,
+      "hasLegacySig": false,
+      "isSkeleton": false,
+      "layerCount": 38,
+      "totalLayerBytes": 421025914
+    },
+    {
+      "platform": "skeleton/multi",
+      "manifestDigest": "sha256:a3d52fa2467b0d7c2f3334569f3afbed3639fda9dffc9bcddb08af1a99c7923a",
+      "manifestFile": "zarf_skeleton_multi_manifest.json",
+      "zarfYAMLFile": "zarf_skeleton_multi_zarf.yaml",
+      "zarfYAMLSHA256": "66dca07d8bd6e946dfa0b68361da5baba6a5a1518c608d8020ff2a37da54ff98",
+      "checksumsFile": "zarf_skeleton_multi_checksums.txt",
+      "hasBundleSig": false,
+      "hasLegacySig": false,
+      "isSkeleton": true,
+      "layerCount": 8,
+      "totalLayerBytes": 174459
+    },
+    {
+      "platform": "arm64/multi",
+      "manifestDigest": "sha256:0f072c1be725e98449d28693642f47ef2f734c26604e36f8b3c69730bcf24d78",
+      "manifestFile": "zarf_arm64_multi_manifest.json",
+      "zarfYAMLFile": "zarf_arm64_multi_zarf.yaml",
+      "zarfYAMLSHA256": "49ae097a3d135069883ff394bf749253109366d562080d872e308fd8ba76475b",
+      "bundleSigFile": "zarf_arm64_multi_zarf.bundle.sig",
+      "checksumsFile": "zarf_arm64_multi_checksums.txt",
+      "hasBundleSig": true,
+      "hasLegacySig": false,
+      "isSkeleton": false,
+      "layerCount": 38,
+      "totalLayerBytes": 389885984
+    }
+  ],
+  "totalAllArchImageBytes": 811086357,
+  "singleArchImageBytes": 421025914
+}

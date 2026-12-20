@@ -1,0 +1,26 @@
+# Valid Zarf v1.1.1 v1beta1 package definition for OpenSSF GUAC v1.1.0.
+# Digest-pinned to the verified GHCR manifest list harvested 2026-12-17.
+# GUAC v1.1.0 signs BOTH the multi-arch list AND linux/amd64 + linux/arm64
+# platform manifests, so it passes stock air-gap Kyverno verifyImages!
+apiVersion: zarf.dev/v1beta1
+kind: ZarfPackageConfig
+
+metadata:
+  name: openssf-guac
+  description: Air-gap deployable OpenSSF GUAC v1.1.0 with per-platform Sigstore Bundle v0.3 evidence
+  version: "1.1.0"
+  architecture: amd64
+  annotations:
+    org.opencontainers.image.url: https://github.com/guacsec/guac
+    org.opencontainers.image.source: https://github.com/ashum9/zarf-airgap-trust
+
+components:
+  - name: guac-server
+    description: Digest-pinned GUAC v1.1.0 container image (per-platform Fulcio keyless + TSA)
+    images:
+      - name: ghcr.io/guacsec/guac:v1.1.0@sha256:1d138a384016bd599e4add5fcd2d86a4ca98c1d859a98b31326a403aa47fcf9f
+    files:
+      - source: ../../../corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json
+        destination: /etc/zarf-trust/trusted_root.json
+      - source: ../../../corpus/trusted-signers.yaml
+        destination: /etc/zarf-trust/trusted-signers.yaml

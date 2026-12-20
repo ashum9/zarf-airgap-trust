@@ -1,0 +1,74 @@
+{
+  "spec": {
+    "id": "google-osv-scanner-v2.8.0",
+    "project": "google/osv-scanner",
+    "ecosystem": "OpenSSF",
+    "reference": "ghcr.io/google/osv-scanner:v2.8.0",
+    "kind": "image",
+    "description": "OSV-Scanner v2.8.0 (negative control: zero cryptographic signatures; only unsigned BuildKit attestation-manifests)",
+    "preferredArch": "amd64"
+  },
+  "harvestedAt": "2026-12-17T09:47:49.136833Z",
+  "registry": "ghcr.io",
+  "repository": "google/osv-scanner",
+  "tag": "v2.8.0",
+  "rootDigest": "sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e",
+  "rootMediaType": "application/vnd.oci.image.index.v1+json",
+  "rootSize": 1611,
+  "rootManifestFile": "root_manifest.json",
+  "isMultiArchIndex": true,
+  "nativeReferrersHTTP": 404,
+  "fallbackTagUsed": true,
+  "platforms": [
+    {
+      "os": "linux",
+      "architecture": "amd64",
+      "digest": "sha256:50fc3820dc8119bb4475c8d2ae4a0c9483b66335595a9e0efa4dad230faa5b90",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 1813,
+      "manifestFile": "platform_linux_amd64_manifest.json",
+      "totalLayerBytes": 104851498
+    },
+    {
+      "os": "linux",
+      "architecture": "arm64",
+      "digest": "sha256:e25df4d68c3392c8e7475202a610094339e67dcdea562599722a968c0d3ff195",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 1813,
+      "manifestFile": "platform_linux_arm64_manifest.json",
+      "totalLayerBytes": 99843798
+    }
+  ],
+  "buildKitAttestations": [
+    {
+      "digest": "sha256:aa481e54794649e40692047ed71d0dcdacbec3cbb05842eddcacc26c231c4c88",
+      "referenceDigest": "sha256:50fc3820dc8119bb4475c8d2ae4a0c9483b66335595a9e0efa4dad230faa5b90",
+      "size": 1111,
+      "layerMediaTypes": [
+        "application/vnd.in-toto+json",
+        "application/vnd.in-toto+json"
+      ],
+      "predicateTypes": [
+        "https://spdx.dev/Document",
+        "https://slsa.dev/provenance/v1"
+      ],
+      "cryptographicallySigned": false
+    },
+    {
+      "digest": "sha256:b6850af10f891771da4c5b31cc98046430145b2ce43d8074e185999ad0a6121e",
+      "referenceDigest": "sha256:e25df4d68c3392c8e7475202a610094339e67dcdea562599722a968c0d3ff195",
+      "size": 1111,
+      "layerMediaTypes": [
+        "application/vnd.in-toto+json",
+        "application/vnd.in-toto+json"
+      ],
+      "predicateTypes": [
+        "https://spdx.dev/Document",
+        "https://slsa.dev/provenance/v1"
+      ],
+      "cryptographicallySigned": false
+    }
+  ],
+  "totalAllArchImageBytes": 204695296,
+  "singleArchImageBytes": 104851498
+}

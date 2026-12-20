@@ -1,0 +1,127 @@
+# Reference Air-Gapped Kyverno ClusterPolicy (kyverno.io/v1) for Zarf-Deployed
+# OpenSSF Images using OCI 1.1 Sigstore Bundles (`type: SigstoreBundle`).
+#
+# Conforms strictly to Kyverno kyverno.io/v1 ImageVerification & KeylessAttestor:
+#   - Uses `type: SigstoreBundle` so Kyverno reads OCI 1.1 Sigstore v0.3 bundles
+#     (instead of legacy Cosign .sig tags).
+#   - Matches BOTH Zarf Agent tag-rewritten refs (`127.0.0.1:31999/<repo>:<tag>-zarf-*`)
+#     AND digest-pinned refs (`127.0.0.1:31999/<repo>@sha256:*`, per Zarf
+#     `src/pkg/transform/image.go:44-46`).
+#   - Supplies offline trust anchors (`roots`, `rekor.pubkey`, `ctlog.pubkey`,
+#     `ctlog.tsaCertChain`) extracted from `corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json`
+#     so Kyverno performs ZERO online TUF fetches in an air-gap.
+#   - Uses valid Kyverno `additionalExtensions` keys (`githubWorkflowRepository`,
+#     `githubWorkflowRef`); note that `zarf-trust` additionally enforces Fulcio
+#     OID 1.3.6.1.4.1.57264.1.14 (`sourceRepositoryRef`) for reusable workflows.
+#
+# Before applying in an air-gapped cluster, substitute the PEM blocks from
+# `corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json` (Fulcio CA chain,
+# Rekor v1 ECDSA P-256 pubkey, CTLog pubkey, and Sigstore TSA cert chain).
+apiVersion: kyverno.io/v1
+kind: ClusterPolicy
+metadata:
+  name: verify-airgap-openssf-images
+  annotations:
+    policies.kyverno.io/title: Verify Air-Gapped OpenSSF Images in Zarf Registry
+    policies.kyverno.io/category: Supply Chain Security
+    policies.kyverno.io/description: >-
+      Verifies OCI 1.1 Sigstore v0.3 bundles offline against Zarf's local
+      registry (127.0.0.1:31999) using offline Fulcio/Rekor/CTLog/TSA roots.
+spec:
+  validationFailureAction: Enforce
+  background: false
+  webhookTimeoutSeconds: 20
+  rules:
+    - name: verify-guac-v1.1.0-per-platform
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+      verifyImages:
+        - imageReferences:
+            - "127.0.0.1:31999/guacsec/guac:v1.1.0-zarf-*"
+            - "127.0.0.1:31999/guacsec/guac@sha256:*"
+          type: SigstoreBundle
+          verifyDigest: false
+          mutateDigest: false
+          required: true
+          attestors:
+            - count: 1
+              entries:
+                - keyless:
+                    issuer: "https://token.actions.githubusercontent.com"
+                    subject: "https://github.com/guacsec/guac/.github/workflows/release.yaml@refs/tags/v1.1.0"
+                    roots: |-
+                      # Populate from corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json (.certificateAuthorities[].certChain)
+                      -----BEGIN CERTIFICATE-----
+                      REPLACE_WITH_FULCIO_ROOT_CA_PEM_FROM_EMBEDDED_TRUSTED_ROOT_JSON
+                      -----END CERTIFICATE-----
+                    rekor:
+                      url: "https://rekor.sigstore.dev"
+                      ignoreTlog: false
+                      pubkey: |-
+                        # Populate from corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json (.tlogs[0].publicKey.rawBytes)
+                        -----BEGIN PUBLIC KEY-----
+                        REPLACE_WITH_REKOR_V1_PUBKEY_PEM_FROM_EMBEDDED_TRUSTED_ROOT_JSON
+                        -----END PUBLIC KEY-----
+                    ctlog:
+                      ignoreSCT: false
+                      pubkey: |-
+                        # Populate from corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json (.ctlogs[].publicKey.rawBytes)
+                        -----BEGIN PUBLIC KEY-----
+                        REPLACE_WITH_CTLOG_PUBKEY_PEM_FROM_EMBEDDED_TRUSTED_ROOT_JSON
+                        -----END PUBLIC KEY-----
+                      tsaCertChain: |-
+                        # Populate from corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json (.timestampAuthorities[0].certChain)
+                        -----BEGIN CERTIFICATE-----
+                        REPLACE_WITH_SIGSTORE_TSA_CERT_PEM_FROM_EMBEDDED_TRUSTED_ROOT_JSON
+                        -----END CERTIFICATE-----
+                    additionalExtensions:
+                      githubWorkflowRepository: "guacsec/guac"
+                      githubWorkflowRef: "refs/tags/v1.1.0"
+
+    - name: verify-scorecard-v5.7.0-requires-per-platform-fix
+      match:
+        any:
+          - resources:
+              kinds:
+                - Pod
+      verifyImages:
+        - imageReferences:
+            - "127.0.0.1:31999/ossf/scorecard:v5.7.0-zarf-*"
+            - "127.0.0.1:31999/ossf/scorecard@sha256:*"
+          type: SigstoreBundle
+          verifyDigest: false
+          mutateDigest: false
+          required: true
+          attestors:
+            - count: 1
+              entries:
+                - keyless:
+                    issuer: "https://token.actions.githubusercontent.com"
+                    subject: "https://github.com/ossf/scorecard/.github/workflows/publishimage.yml@refs/tags/v5.7.0"
+                    roots: |-
+                      -----BEGIN CERTIFICATE-----
+                      REPLACE_WITH_FULCIO_ROOT_CA_PEM_FROM_EMBEDDED_TRUSTED_ROOT_JSON
+                      -----END CERTIFICATE-----
+                    rekor:
+                      url: "https://rekor.sigstore.dev"
+                      ignoreTlog: false
+                      pubkey: |-
+                        -----BEGIN PUBLIC KEY-----
+                        REPLACE_WITH_REKOR_V1_PUBKEY_PEM_FROM_EMBEDDED_TRUSTED_ROOT_JSON
+                        -----END PUBLIC KEY-----
+                    ctlog:
+                      ignoreSCT: false
+                      pubkey: |-
+                        -----BEGIN PUBLIC KEY-----
+                        REPLACE_WITH_CTLOG_PUBKEY_PEM_FROM_EMBEDDED_TRUSTED_ROOT_JSON
+                        -----END PUBLIC KEY-----
+                      tsaCertChain: |-
+                        -----BEGIN CERTIFICATE-----
+                        REPLACE_WITH_SIGSTORE_TSA_CERT_PEM_FROM_EMBEDDED_TRUSTED_ROOT_JSON
+                        -----END CERTIFICATE-----
+                    additionalExtensions:
+                      githubWorkflowRepository: "ossf/scorecard"
+                      githubWorkflowRef: "refs/tags/v5.7.0"

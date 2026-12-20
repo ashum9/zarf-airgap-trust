@@ -1,0 +1,81 @@
+{
+  "spec": {
+    "id": "zarf-component-agent-v1.1.1",
+    "project": "zarf-dev/zarf (init component)",
+    "ecosystem": "Zarf",
+    "reference": "ghcr.io/zarf-dev/components/init/zarf-agent:v1.1.1",
+    "kind": "zarf-component",
+    "description": "Zarf v1.1.1 v1beta1 init component signed via OCI 1.1 referrer (publish-v1beta1-init-package.yml, 0 TSA, undocumented)",
+    "preferredArch": "amd64"
+  },
+  "harvestedAt": "2026-12-17T09:47:02.784558Z",
+  "registry": "ghcr.io",
+  "repository": "zarf-dev/components/init/zarf-agent",
+  "tag": "v1.1.1",
+  "rootDigest": "sha256:9d8abfd3a1bd63137510afeeb8967c880f4ab7cf1b5e8d8a1622c1054af8aed3",
+  "rootMediaType": "application/vnd.oci.image.manifest.v1+json",
+  "rootSize": 5453,
+  "rootManifestFile": "root_manifest.json",
+  "isMultiArchIndex": false,
+  "nativeReferrersHTTP": 404,
+  "fallbackTagUsed": true,
+  "platforms": [
+    {
+      "os": "linux",
+      "architecture": "amd64",
+      "digest": "sha256:9d8abfd3a1bd63137510afeeb8967c880f4ab7cf1b5e8d8a1622c1054af8aed3",
+      "mediaType": "application/vnd.oci.image.manifest.v1+json",
+      "size": 5453,
+      "manifestFile": "root_manifest.json",
+      "totalLayerBytes": 20249,
+      "referrers": [
+        {
+          "subjectDigest": "sha256:9d8abfd3a1bd63137510afeeb8967c880f4ab7cf1b5e8d8a1622c1054af8aed3",
+          "subjectScope": "index",
+          "manifestDigest": "sha256:f6d6fc21eff237a78296f6390a5112b4178e6fdeb9e4c3508ce75faa77e55bd5",
+          "manifestSize": 879,
+          "indexClaimedArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "orasEmptyTypeTrap": false,
+          "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+          "blobDigest": "sha256:7b5ab9ea01d42ee3e14fce8a81c26f9a37bc25de05f66cbf62275b9e6e27756c",
+          "blobSize": 9309,
+          "bundleFile": "index_ref_00_bundle.json",
+          "manifestFile": "index_ref_00_manifest.json",
+          "annotations": {
+            "dev.sigstore.bundle.content": "dsse-envelope",
+            "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+            "org.opencontainers.image.created": "2026-12-16T05:35:25Z"
+          },
+          "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+          "isSigstoreBundle": true
+        }
+      ]
+    }
+  ],
+  "indexReferrers": [
+    {
+      "subjectDigest": "sha256:9d8abfd3a1bd63137510afeeb8967c880f4ab7cf1b5e8d8a1622c1054af8aed3",
+      "subjectScope": "index",
+      "manifestDigest": "sha256:f6d6fc21eff237a78296f6390a5112b4178e6fdeb9e4c3508ce75faa77e55bd5",
+      "manifestSize": 879,
+      "indexClaimedArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "actualArtifactType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "orasEmptyTypeTrap": false,
+      "layerMediaType": "application/vnd.dev.sigstore.bundle.v0.3+json",
+      "blobDigest": "sha256:7b5ab9ea01d42ee3e14fce8a81c26f9a37bc25de05f66cbf62275b9e6e27756c",
+      "blobSize": 9309,
+      "bundleFile": "index_ref_00_bundle.json",
+      "manifestFile": "index_ref_00_manifest.json",
+      "annotations": {
+        "dev.sigstore.bundle.content": "dsse-envelope",
+        "dev.sigstore.bundle.predicateType": "https://sigstore.dev/cosign/sign/v1",
+        "org.opencontainers.image.created": "2026-12-16T05:35:25Z"
+      },
+      "dssePredicateType": "https://sigstore.dev/cosign/sign/v1",
+      "isSigstoreBundle": true
+    }
+  ],
+  "totalAllArchImageBytes": 20249,
+  "singleArchImageBytes": 20249
+}

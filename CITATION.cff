@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "zarf-airgap-trust: Pure-Go sigstore-go & ORAS v2 Offline Supply-Chain Verification Kit for Zarf and OpenSSF Releases"
+message: "If you use this empirical dataset, ZEP-0080 mirror benchmark, or Go verification toolkit, please cite it as below."
+type: software
+authors:
+  - family-names: Mishra
+    given-names: Ashutosh
+    alias: ashum9
+repository-code: "https://github.com/ashum9/zarf-airgap-trust"
+license: Apache-2.0
+version: "0.1.0"
+date-released: "2026-12-17"
+keywords:
+  - zarf
+  - openssf
+  - sigstore-go
+  - oci-referrers
+  - airgap
+  - supply-chain-security
+  - zep-0080

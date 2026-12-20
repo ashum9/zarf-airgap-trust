@@ -1,0 +1,970 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zarf Air-Gap Trust Explorer · OpenSSF LFX Winter 2027</title>
+  <meta name="description" content="Zero-backend pure-Go sigstore-go v1.3.0 and ORAS v2 offline verification explorer across 11 live OpenSSF and Zarf v1.1.1 releases, 12 cryptographic tamper controls, and ZEP-0080 Kyverno admission benchmarks.">
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --surface: #FFFFFF;
+      --surface-2: #F4F2EC;
+      --ink: #111827;
+      --muted: #4B5563;
+      --subtle: #6B7280;
+      --line: #E5E1D8;
+      --line-strong: #D1CCC0;
+      --accent: #0F766E;
+      --accent-soft: #ECFDF5;
+      --accent-border: #99F6E4;
+      --navy: #0F2A43;
+      --blue: #1D4ED8;
+      --blue-soft: #EFF6FF;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --red: #B91C1C;
+      --red-soft: #FEF2F2;
+      --radius: 12px;
+      --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: var(--mono);
+      font-size: 0.87em;
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: var(--navy);
+    }
+
+     
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--navy);
+      color: #5EEAD4;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); text-decoration: none; }
+    .nav-cta {
+      background: var(--navy);
+      color: #FFFFFF !important;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+    .section:last-of-type { border-bottom: none; }
+
+     
+    .hero {
+      padding: 46px 0 42px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 14px 0;
+      font-size: 38px;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      font-weight: 850;
+    }
+    .lead {
+      font-size: 15.5px;
+      color: var(--muted);
+      margin: 0 0 20px 0;
+      max-width: 60ch;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--accent); color: #FFFFFF; }
+    .btn-primary:hover { background: #0D645D; text-decoration: none; }
+    .btn-secondary { background: var(--surface); color: var(--ink); border-color: var(--line-strong); }
+    .btn-secondary:hover { background: var(--surface-2); text-decoration: none; }
+
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px 13px;
+    }
+    .kpi-v {
+      font-size: 21px;
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+    .kpi-l {
+      font-size: 11.5px;
+      color: var(--subtle);
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+     
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04);
+    }
+    .card-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .card-title { font-weight: 800; font-size: 14px; color: var(--ink); }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .tag-ok { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-border); }
+    .tag-warn { background: var(--amber-soft); color: var(--amber); border: 1px solid #FDE68A; }
+    .tag-bad { background: var(--red-soft); color: var(--red); border: 1px solid #FECACA; }
+    .tag-info { background: var(--blue-soft); color: var(--blue); border: 1px solid #BFDBFE; }
+    .tag-muted { background: var(--surface-2); color: var(--muted); border: 1px solid var(--line); }
+
+    .mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .mini-table th {
+      text-align: left;
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      padding: 6px 6px;
+      border-bottom: 1px solid var(--line);
+    }
+    .mini-table td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #F1EFE9;
+      vertical-align: middle;
+    }
+    .mini-table tr:last-child td { border-bottom: none; }
+    .mini-table tr { cursor: pointer; }
+    .mini-table tr:hover td { background: #F9F8F4; }
+
+     
+    .sec-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h2 {
+      margin: 0 0 8px 0;
+      font-size: 25px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-weight: 820;
+    }
+    .sec-sub {
+      color: var(--muted);
+      margin: 0 0 22px 0;
+      max-width: 72ch;
+      font-size: 14.5px;
+    }
+
+     
+    .wb-grid {
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    .control-group { margin-bottom: 14px; }
+    .control-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      margin-bottom: 6px;
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .pill-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+    select.target-select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--line-strong);
+      background: var(--surface);
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .mode-card {
+      display: block;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      background: var(--surface);
+    }
+    .mode-card.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .mode-card strong { display: block; font-size: 12.5px; color: var(--ink); }
+    .mode-card span { font-size: 11.5px; color: var(--muted); }
+
+    .detail-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .d-box {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 10px 11px;
+    }
+    .d-k { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); }
+    .d-v { font-size: 14px; font-weight: 800; color: var(--ink); margin-top: 3px; font-variant-numeric: tabular-nums; }
+    .kv-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #FCFBF9;
+      font-size: 12.5px;
+      margin-bottom: 14px;
+    }
+    .kv-item { min-width: 0; overflow-wrap: anywhere; }
+    .kv-item span { display: block; font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--subtle); }
+
+    .bundle-box {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 11px 13px;
+      background: var(--surface);
+      margin-bottom: 8px;
+      font-size: 12px;
+    }
+    .bundle-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+    .mono-line {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: #374151;
+      overflow-wrap: anywhere;
+    }
+
+     
+    .diag-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .fig-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .fig-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      border: 1px solid #EFECE4;
+    }
+    .fig-cap {
+      margin-top: 9px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+     
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      font-size: 12.5px;
+    }
+    .data-table th {
+      background: var(--surface-2);
+      text-align: left;
+      padding: 9px 11px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--subtle);
+      border-bottom: 1px solid var(--line);
+    }
+    .data-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid #F1EFE9;
+      vertical-align: top;
+      overflow-wrap: anywhere;
+    }
+    .data-table tr:last-child td { border-bottom: none; }
+
+     
+    .pilot-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .pilot-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .pilot-card h3 { margin: 0 0 6px 0; font-size: 15.5px; color: var(--ink); }
+    .pilot-card p { margin: 6px 0; font-size: 13px; color: var(--muted); }
+
+    footer {
+      padding: 28px 0 42px 0;
+      font-size: 12.5px;
+      color: var(--subtle);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .wb-grid, .pilot-grid { grid-template-columns: 1fr; }
+      .kpi-row, .detail-metrics { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-mark">Z</span>
+        <span>OpenSSF · Zarf Air-Gap Trust Explorer</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#workbench">Workbench</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#tamper">12 Tamper Controls</a>
+        <a href="#figures">Evidence Charts</a>
+        <a href="#pilots">OpenSSF Pilots</a>
+        <a class="nav-cta" href="https://github.com/ashum9/zarf-airgap-trust" target="_blank" rel="noopener">Inspect Repo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div>
+            <div class="kicker">OpenSSF LFX Winter 2027 · Zarf v1.1.1 · sigstore-go v1.3.0</div>
+            <h1>Pure-Go offline trust &amp; ZEP-0080 air-gap explorer</h1>
+            <p class="lead">
+              Built directly around Zarf v1.1.1's move from Cosign to <code>sigstore-go</code> (#5763),
+              ZEP-0080 OCI Referrer Preservation (<code>proposals#81</code>), and offline Kyverno admission.
+              Zero Cosign linkage, zero cloud SDKs, zero outbound HTTP, and zero mocked cryptography.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#workbench">Open air-gap workbench</a>
+              <a class="btn btn-secondary" href="#tamper">Inspect 12 tamper controls</a>
+              <a class="btn btn-secondary" href="https://github.com/ashum9/zarf-airgap-trust" target="_blank" rel="noopener">GitHub Repo (Apache-2.0)</a>
+            </div>
+            <div class="kpi-row">
+              <div class="kpi">
+                <div class="kpi-v">21 / 21</div>
+                <div class="kpi-l">Real Sigstore v0.3 bundles verified offline (0 HTTP)</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-v">12 / 12</div>
+                <div class="kpi-l">Real crypto tamper &amp; air-gap controls passed</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-v">4/7 &rarr; 7/7</div>
+                <div class="kpi-l">Stock Kyverno vs ZEP-0080 read-back bridge</div>
+              </div>
+              <div class="kpi">
+                <div class="kpi-v">0 SDKs</div>
+                <div class="kpi-l">Cosign, AWS, Azure &amp; GCP SDKs linked (#5763)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd">
+              <div class="card-title">Live 11-Release Corpus Audit (2026-12-17)</div>
+              <span class="tag tag-ok">Root 6494e21ea73fa7...</span>
+            </div>
+            <table class="mini-table" id="heroTargetTable">
+              <thead>
+                <tr>
+                  <th>Release Target</th>
+                  <th>Method</th>
+                  <th>Per-Arch</th>
+                  <th>Offline</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="workbench">
+      <div class="wrap">
+        <div class="sec-kicker">Interactive Air-Gap Verification &amp; ZEP-0080 Simulator</div>
+        <h2>Air-gap trust workbench for Zarf v1.1.1 &amp; OpenSSF releases</h2>
+        <p class="sec-sub">
+          Inspect all 11 harvested OCI releases under mathematically enforced 0-HTTP verification, compare
+          single-arch <code>linux/amd64</code> extraction (47.5% to 82.5% payload savings) against stock Kyverno
+          <code>verifyImages</code> and ZEP-0080's <code>image-index-evidence.v1</code> bridge, and copy an offline receipt card.
+        </p>
+
+        <div class="wb-grid">
+          <div class="card">
+            <div class="control-group">
+              <label class="control-label" for="ecoFilter">Filter by Ecosystem</label>
+              <div class="pill-row" id="ecoFilter">
+                <button class="pill-btn active" data-eco="ALL" type="button">All (11)</button>
+                <button class="pill-btn" data-eco="Zarf" type="button">Zarf (4)</button>
+                <button class="pill-btn" data-eco="OpenSSF" type="button">OpenSSF (4)</button>
+                <button class="pill-btn" data-eco="Sigstore" type="button">Sigstore (2)</button>
+                <button class="pill-btn" data-eco="CNCF" type="button">CNCF (1)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <label class="control-label" for="targetSelect">Select Pinned Release Target</label>
+              <select class="target-select" id="targetSelect"></select>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Air-Gap Admission Verification Mode</span>
+              <div id="modeSelector">
+                <label class="mode-card active" data-mode="stock">
+                  <strong>1. Single-Arch + Stock Kyverno</strong>
+                  <span>Pulls linux/amd64 only; tests stock verifyImages on mutated Zarf CRC32 ref.</span>
+                </label>
+                <label class="mode-card" data-mode="bridge">
+                  <strong>2. Single-Arch + ZEP-0080 Index Bridge</strong>
+                  <span>Reads image-index-evidence.v1 (743 to 1,895 B) via oras-go Predecessors + sigstore-go.</span>
+                </label>
+                <label class="mode-card" data-mode="upstream">
+                  <strong>3. Upstream Per-Platform Signing (Deliverable #4)</strong>
+                  <span>Signs each child manifest digest in CI (~5 to 11 KB/arch); stock Kyverno passes natively.</span>
+                </label>
+              </div>
+            </div>
+
+            <button class="btn btn-primary" id="copyReceiptBtn" type="button" style="width:100%; justify-content:center;">
+              Copy Offline Verification Card
+            </button>
+          </div>
+
+          <div class="card" id="wbDetail"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="wrap">
+        <div class="sec-kicker">System Design &amp; Maintainer RFC Alignment</div>
+        <h2>Four visual blueprints grounded in Zarf v1.1.1 &amp; proposals#81</h2>
+        <p class="sec-sub">
+          Every diagram maps directly to live code paths in <code>zarf-dev/zarf</code> (<code>cosign.go:436</code>,
+          <code>layout/package.go:1034</code>, <code>#5763</code>, <code>#5743</code>, <code>#5823</code>) and active
+          proposals (<code>ZEP-0050</code>, <code>ZEP-0080</code>, <code>ZEP-0038</code>).
+        </p>
+        <div class="diag-grid">
+          <div class="fig-card">
+            <img src="diagrams/01-v111-trust-split-and-sigstore-go.svg" alt="Zarf v1.1.1 3-way trust split and pure-Go sigstore-go migration">
+            <div class="fig-cap"><strong>Architecture 01:</strong> Unifying Zarf v1.1.1's AWS KMS, reusable-workflow keyless (#5743), and unsigned CLI surfaces under pure-Go <code>sigstore-go v1.3.0</code> with zero Cosign or cloud-SDK linkage.</div>
+          </div>
+          <div class="fig-card">
+            <img src="diagrams/02-zep0080-single-arch-kyverno.svg" alt="ZEP-0080 single-arch air-gap extraction and Kyverno admission benchmark">
+            <div class="fig-cap"><strong>Workflow 02:</strong> Answering @AustinAbro321's Dec 16 ZEP-0080 review: single-arch extraction saves 47.5% to 82.5% payload bytes, stock Kyverno fails on 3/7 signed index-only images, and ZEP-0080's read-back bridge verifies 7/7 offline.</div>
+          </div>
+          <div class="fig-card">
+            <img src="diagrams/03-12-control-airgap-tamper-gate.svg" alt="Zero-HTTP air-gap isolation and 12-control cryptographic tamper suite">
+            <div class="fig-cap"><strong>Pipeline 03:</strong> Enforcing zero outbound HTTP/DNS via panicking <code>PoisonTransport</code> + DNS poison + 12 real cryptographic tamper controls (<code>NC-01</code> to <code>NC-12</code>).</div>
+          </div>
+          <div class="fig-card">
+            <img src="diagrams/04-12-week-delivery-roadmap.svg" alt="12-week Zarf LFX delivery roadmap">
+            <div class="fig-cap"><strong>Roadmap 04:</strong> 12-week delivery schedule from Linux <code>kind</code> + Zarf v1.1.1 + offline Kyverno lab to both SHA-pinned reference workflows, Consumer Playbook, and upstream OpenSSF pilots.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="tamper">
+      <div class="wrap">
+        <div class="sec-kicker">Zero-Mock Cryptographic Tamper &amp; Air-Gap Controls</div>
+        <h2>12/12 real cryptographic controls passed under 0-HTTP isolation</h2>
+        <p class="sec-sub">
+          Every control mutates a real harvested Sigstore v0.3 bundle, Rekor Merkle inclusion proof, Fulcio OID extension,
+          KMS public key, or Zarf package layout and verifies the exact verifier error under panicking HTTP + DNS guards.
+        </p>
+        <div class="pill-row" id="tamperFilter" style="margin-bottom:14px;"></div>
+        <table class="data-table" id="tamperTable">
+          <thead>
+            <tr>
+              <th style="width:74px;">ID</th>
+              <th style="width:120px;">Category</th>
+              <th style="width:155px;">Zarf / RFC Ref</th>
+              <th style="width:240px;">Control &amp; Live Target</th>
+              <th>Exact Observed Verifier Diagnostic</th>
+              <th style="width:94px;">Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="figures">
+      <div class="wrap">
+        <div class="sec-kicker">Deterministic JSON-Generated Figures</div>
+        <h2>Empirical charts rendered directly by <code>bin/zarf-trust render-charts</code></h2>
+        <p class="sec-sub">
+          All three SVGs are generated offline straight from <code>results/*.json</code> and verified byte-for-byte against
+          <code>MANIFEST.sha256</code> under <code>docker run --network none</code>.
+        </p>
+        <div class="diag-grid">
+          <div class="fig-card">
+            <img src="figures/fig1_openssf_trust_matrix.svg" alt="Live OpenSSF and Zarf v1.1.1 offline supply-chain trust matrix">
+            <div class="fig-cap"><strong>Figure 1:</strong> Live 11-target OpenSSF &amp; Zarf v1.1.1 offline trust matrix covering GHCR <code>404</code> + <code>empty.v1+json</code> trap, per-platform coverage, CTLog SCTs, and RFC3161 TSA presence.</div>
+          </div>
+          <div class="fig-card">
+            <img src="figures/fig3_zep0080_kyverno_admission.svg" alt="ZEP-0080 single-arch air-gap extraction vs Kyverno admission benchmark">
+            <div class="fig-cap"><strong>Figure 2:</strong> Single-arch payload reduction (47.5% to 82.5%) paired with stock Kyverno vs ZEP-0080 <code>image-index-evidence.v1</code> read-back outcomes across 9 OCI targets.</div>
+          </div>
+          <div class="fig-card">
+            <img src="figures/fig2_airgap_tamper_verification.svg" alt="12-control cryptographic tamper and air-gap isolation summary">
+            <div class="fig-cap"><strong>Figure 3:</strong> 12/12 real cryptographic tamper controls verified offline with 0 outbound HTTP calls and byte-identical TUF TrustedRoot parity.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pilots">
+      <div class="wrap">
+        <div class="sec-kicker">LFX Deliverable #4 · Triaged Upstream Candidates</div>
+        <h2>Four concrete OpenSSF upstream release-evidence gap proposals</h2>
+        <p class="sec-sub">
+          Grounded in live 2026-12-17 OCI manifests and bundles; zero speculative upstream PRs filed without maintainer triage
+          (respecting <code>zarf-dev/zarf#5719</code> and <code>#5812</code>).
+        </p>
+        <div class="pilot-grid">
+          <div class="pilot-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3>1. ossf/scorecard (v5.7.0)</h3>
+              <span class="tag tag-warn">FAIL_INDEX_ONLY</span>
+            </div>
+            <p><strong>Measured Gap:</strong> Multi-arch index signed keyless with TSA, but 0 referrers on <code>linux/amd64</code> (35.3 MB vs 67.2 MB, 47.5% savings). Checksums unsigned; no signed SBOM referrer.</p>
+            <p><strong>Proposed Fix:</strong> Sign child platform digests in <code>publishimage.yml</code> (~10.4 KB/arch) + attach signed SPDX referrer + <code>scorecard_checksums.txt.sigstore.json</code>.</p>
+          </div>
+          <div class="pilot-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3>2. guacsec/guac (v1.1.0)</h3>
+              <span class="tag tag-ok">KYVERNO PASS</span>
+            </div>
+            <p><strong>Measured Gap:</strong> Already signs index + amd64 + arm64 (passes stock Kyverno!), but ships a 540 KB unsigned legacy <code>.sbom</code> tag, hits GHCR's <code>empty.v1+json</code> trap, and docs lag Cosign v3 bundles.</p>
+            <p><strong>Proposed Fix:</strong> Replace unsigned <code>.sbom</code> tag with signed OCI 1.1 DSSE SPDX referrer and update offline <code>--trusted-root</code> verification docs.</p>
+          </div>
+          <div class="pilot-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3>3. sigstore/rekor (v1.6.6)</h3>
+              <span class="tag tag-bad">STALE COSIGN.PUB</span>
+            </div>
+            <p><strong>Measured Gap:</strong> Repo <code>.github/workflows/cosign.pub</code> does NOT match the active GCP KMS key signing <code>rekor-server:v1.6.6</code> (proven in <code>NC-05</code>). Index-only signing fails stock Kyverno; SLSA referrer lacks TSA.</p>
+            <p><strong>Proposed Fix:</strong> Remove/fix stale <code>cosign.pub</code> with explicit SPKI fingerprint, sign per-arch manifests, and enable TSA on the SLSA bundle.</p>
+          </div>
+          <div class="pilot-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <h3>4. google/osv-scanner (v2.8.0)</h3>
+              <span class="tag tag-bad">0 SIGNATURES</span>
+            </div>
+            <p><strong>Measured Gap:</strong> 204.7 MB multi-arch image has 0 Sigstore bundles and 2 unsigned BuildKit <code>attestation-manifest</code> entries (explicitly rejected by fail-closed policy in <code>NC-09</code>).</p>
+            <p><strong>Proposed Fix:</strong> Add SHA-pinned Cosign v3 keyless signing on both index and child platform digests to complement existing binary SLSA provenance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <footer>
+        <div>Ashutosh Mishra (<code>ashum9</code>) · Pure-Go <code>sigstore-go v1.3.0</code> + <code>oras-go/v2</code> · Apache-2.0 / CC BY 4.0</div>
+        <div>Reproduce 100% offline: <code>make all</code> (Go 1.26+, zero Docker, zero Cosign, zero network)</div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const DATA = {"verify":{"generatedAt":"2026-12-17T09:47:55.83455Z","trustedRootPath":"corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json","policyPath":"corpus/trusted-signers.yaml","airGapEnforced":true,"outboundHTTPBlocked":0,"totalTargets":11,"verifiedTargets":9,"expectedUnsignedCount":1,"legacyControlCount":1,"failedTargets":0,"totalBundlesChecked":21,"totalBundlesVerified":21,"targets":[{"targetID":"zarf-agent-v1.1.1","project":"zarf-dev/zarf (agent)","ecosystem":"Zarf","reference":"ghcr.io/zarf-dev/zarf/agent:v1.1.1","kind":"image","rootDigest":"sha256:2c680d2675f3a4677111d5d381578b78d878609f4ba8ef4942691e3152b56dd2","isMultiArchIndex":true,"matchedRule":"zarf-v1.1.1-agent-kms","expectedMethod":"key","overallStatus":"VERIFIED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":true,"hasIndexSignature":true,"hasPerPlatformSignature":false,"unsignedPlatforms":["linux/amd64","linux/arm64"],"unsignedBuildKitCount":2,"legacyCosignArtifactCount":0,"hasRFC3161TSA":true,"tsaBundleCount":1,"hasSLSAProvenance":false,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":false,"bundleResults":[{"scope":"index","bundleFile":"index_ref_00_bundle.json","subjectDigest":"sha256:2c680d2675f3a4677111d5d381578b78d878609f4ba8ef4942691e3152b56dd2","verified":true,"method":"key","predicateType":"https://sigstore.dev/cosign/sign/v1","publicKeyHint":"Yb7JFJqVtp+Z9G3YD/oB/C/vR4IGxpNfmzoqhJLImJw=","configuredKeyHint":"Yb7JFJqVtp+Z9G3YD/oB/C/vR4IGxpNfmzoqhJLImJw=","sctVerified":false,"rekorLogIndex":4431657786,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-12-16T05:32:23Z"}],"notes":["2 inline BuildKit attestation-manifest(s) present and UNSIGNED"]},{"targetID":"zarf-init-v1alpha1-v1.1.1","project":"zarf-dev/zarf (init v1alpha1)","ecosystem":"Zarf","reference":"ghcr.io/zarf-dev/packages/init:v1.1.1","kind":"zarf-package","rootDigest":"sha256:31d92905dd37ab99f113093c9848d47f0111e794bbed82466be9f9276a52bbc7","isMultiArchIndex":true,"matchedRule":"zarf-v1.1.1-init-v1alpha1","expectedMethod":"keyless","overallStatus":"VERIFIED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":false,"hasIndexSignature":false,"hasPerPlatformSignature":true,"perPlatformSignedArches":["amd64/multi","arm64/multi"],"unsignedPlatforms":["skeleton/multi"],"unsignedBuildKitCount":0,"legacyCosignArtifactCount":0,"hasRFC3161TSA":false,"tsaBundleCount":0,"hasSLSAProvenance":false,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":false,"bundleResults":[{"scope":"zarf-package:amd64/multi","bundleFile":"zarf_amd64_multi_zarf.bundle.sig","subjectDigest":"sha256:a39f577c1e00501c533dce7949a560b3cfc030dd68f85c0d6549d283e0a780ee","verified":true,"method":"keyless","certificateSAN":"https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs/tags/v1.1.1","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/zarf-dev/zarf","sourceRepositoryRef":"refs/tags/v1.1.1","buildConfigURI":"https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs/tags/v1.1.1","sctVerified":true,"rekorLogIndex":4431660185,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":0,"verifiedTimestamp":"2026-12-16T05:33:04Z"},{"scope":"zarf-package:arm64/multi","bundleFile":"zarf_arm64_multi_zarf.bundle.sig","subjectDigest":"sha256:49ae097a3d135069883ff394bf749253109366d562080d872e308fd8ba76475b","verified":true,"method":"keyless","certificateSAN":"https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs/tags/v1.1.1","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/zarf-dev/zarf","sourceRepositoryRef":"refs/tags/v1.1.1","buildConfigURI":"https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs/tags/v1.1.1","sctVerified":true,"rekorLogIndex":4431660357,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":0,"verifiedTimestamp":"2026-12-16T05:33:06Z"}],"notes":["amd64/multi signature-first zarf.yaml + checksums.txt aggregate verified (1 field(s): doc[0]().metadata.aggregateChecksum == sha256:b2cf7d78ddbf...)","zarf skeleton (skeleton/multi) is unsigned by design (PublishSkeleton has no signing support)","arm64/multi signature-first zarf.yaml + checksums.txt aggregate verified (1 field(s): doc[0]().metadata.aggregateChecksum == sha256:768764d122b6...)"]},{"targetID":"zarf-init-v1beta1-v1.1.1","project":"zarf-dev/zarf (init v1beta1)","ecosystem":"Zarf","reference":"ghcr.io/zarf-dev/packages/v1beta1/init:v1.1.1","kind":"zarf-package","rootDigest":"sha256:5df0fcac203149800887d624efbf03d736a667267be411bcb928c7a93628bcd1","isMultiArchIndex":true,"matchedRule":"zarf-v1.1.1-init-v1beta1","expectedMethod":"keyless","overallStatus":"VERIFIED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":false,"hasIndexSignature":false,"hasPerPlatformSignature":true,"perPlatformSignedArches":["amd64/multi","arm64/multi"],"unsignedBuildKitCount":0,"legacyCosignArtifactCount":0,"hasRFC3161TSA":false,"tsaBundleCount":0,"hasSLSAProvenance":false,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":false,"bundleResults":[{"scope":"zarf-package:amd64/multi","bundleFile":"zarf_amd64_multi_zarf.bundle.sig","subjectDigest":"sha256:30d090901e949e5c287bf2f6ca692918ceb0fb23c8a8ae6882a982e648d877a5","verified":true,"method":"keyless","certificateSAN":"https://github.com/zarf-dev/zarf/.github/workflows/publish-v1beta1-init-package.yml@refs/tags/v1.1.1","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/zarf-dev/zarf","sourceRepositoryRef":"refs/tags/v1.1.1","buildConfigURI":"https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs/tags/v1.1.1","sctVerified":true,"rekorLogIndex":4431671962,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":0,"verifiedTimestamp":"2026-12-16T05:35:03Z"},{"scope":"zarf-package:arm64/multi","bundleFile":"zarf_arm64_multi_zarf.bundle.sig","subjectDigest":"sha256:fadb0050f4fbd3c7b8aa3e488c4fddd61483b8448afb2c8bf8bcdf1cf34737f2","verified":true,"method":"keyless","certificateSAN":"https://github.com/zarf-dev/zarf/.github/workflows/publish-v1beta1-init-package.yml@refs/tags/v1.1.1","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/zarf-dev/zarf","sourceRepositoryRef":"refs/tags/v1.1.1","buildConfigURI":"https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs/tags/v1.1.1","sctVerified":true,"rekorLogIndex":4431672084,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":0,"verifiedTimestamp":"2026-12-16T05:35:04Z"}],"notes":["amd64/multi signature-first zarf.yaml + checksums.txt aggregate verified (2 field(s): doc[0](zarf.dev/v1alpha1).metadata.aggregateChecksum, doc[1](zarf.dev/v1beta1).build.aggregateChecksum == sha256:3f9dd0b8ea2d...)","arm64/multi signature-first zarf.yaml + checksums.txt aggregate verified (2 field(s): doc[0](zarf.dev/v1alpha1).metadata.aggregateChecksum, doc[1](zarf.dev/v1beta1).build.aggregateChecksum == sha256:9fb9f3954350...)"]},{"targetID":"zarf-component-agent-v1.1.1","project":"zarf-dev/zarf (init component)","ecosystem":"Zarf","reference":"ghcr.io/zarf-dev/components/init/zarf-agent:v1.1.1","kind":"zarf-component","rootDigest":"sha256:9d8abfd3a1bd63137510afeeb8967c880f4ab7cf1b5e8d8a1622c1054af8aed3","isMultiArchIndex":false,"matchedRule":"zarf-v1.1.1-init-component-agent","expectedMethod":"keyless","overallStatus":"VERIFIED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":false,"hasIndexSignature":true,"hasPerPlatformSignature":true,"perPlatformSignedArches":["single-manifest"],"unsignedBuildKitCount":0,"legacyCosignArtifactCount":0,"hasRFC3161TSA":false,"tsaBundleCount":0,"hasSLSAProvenance":false,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":false,"bundleResults":[{"scope":"index","bundleFile":"index_ref_00_bundle.json","subjectDigest":"sha256:9d8abfd3a1bd63137510afeeb8967c880f4ab7cf1b5e8d8a1622c1054af8aed3","verified":true,"method":"keyless","predicateType":"https://sigstore.dev/cosign/sign/v1","certificateSAN":"https://github.com/zarf-dev/zarf/.github/workflows/publish-v1beta1-init-package.yml@refs/tags/v1.1.1","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/zarf-dev/zarf","sourceRepositoryRef":"refs/tags/v1.1.1","buildConfigURI":"https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs/tags/v1.1.1","sctVerified":true,"rekorLogIndex":4431674688,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":0,"verifiedTimestamp":"2026-12-16T05:35:25Z"}]},{"targetID":"openssf-oss-crs-runner-latest","project":"ossf/oss-crs-actions (runner)","ecosystem":"OpenSSF","reference":"ghcr.io/ossf/oss-crs-runner:latest","kind":"image","rootDigest":"sha256:4529378827139d16e3a79246e8a4e141a1ffa354cbb373848caf544c9a52105c","isMultiArchIndex":false,"matchedRule":"openssf-oss-crs-runner","expectedMethod":"keyless","overallStatus":"VERIFIED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":false,"hasIndexSignature":true,"hasPerPlatformSignature":true,"perPlatformSignedArches":["single-manifest"],"unsignedBuildKitCount":0,"legacyCosignArtifactCount":0,"hasRFC3161TSA":true,"tsaBundleCount":3,"hasSLSAProvenance":true,"hasSignedSBOM":true,"hasUnsignedLegacySBOM":false,"bundleResults":[{"scope":"index","bundleFile":"index_ref_00_bundle.json","subjectDigest":"sha256:4529378827139d16e3a79246e8a4e141a1ffa354cbb373848caf544c9a52105c","verified":true,"method":"keyless","predicateType":"https://sigstore.dev/cosign/sign/v1","certificateSAN":"https://github.com/ossf/oss-crs-actions/.github/workflows/oss-crs-image.yaml@refs/heads/main","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/ossf/oss-crs-actions","sourceRepositoryRef":"refs/heads/main","buildConfigURI":"https://github.com/ossf/oss-crs-actions/.github/workflows/oss-crs-image.yaml@refs/heads/main","sctVerified":true,"rekorLogIndex":3264327393,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-10-15T11:54:00Z"},{"scope":"index","bundleFile":"index_ref_01_bundle.json","subjectDigest":"sha256:4529378827139d16e3a79246e8a4e141a1ffa354cbb373848caf544c9a52105c","verified":true,"method":"keyless","predicateType":"https://slsa.dev/provenance/v1","certificateSAN":"https://github.com/ossf/oss-crs-actions/.github/workflows/oss-crs-image.yaml@refs/heads/main","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/ossf/oss-crs-actions","sourceRepositoryRef":"refs/heads/main","buildConfigURI":"https://github.com/ossf/oss-crs-actions/.github/workflows/oss-crs-image.yaml@refs/heads/main","sctVerified":true,"rekorLogIndex":3264334732,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-10-15T11:54:35Z"},{"scope":"index","bundleFile":"index_ref_02_bundle.json","subjectDigest":"sha256:4529378827139d16e3a79246e8a4e141a1ffa354cbb373848caf544c9a52105c","verified":true,"method":"keyless","predicateType":"https://spdx.dev/Document/v3","certificateSAN":"https://github.com/ossf/oss-crs-actions/.github/workflows/oss-crs-image.yaml@refs/heads/main","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/ossf/oss-crs-actions","sourceRepositoryRef":"refs/heads/main","buildConfigURI":"https://github.com/ossf/oss-crs-actions/.github/workflows/oss-crs-image.yaml@refs/heads/main","sctVerified":true,"rekorLogIndex":3264332920,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-10-15T11:54:27Z"}]},{"targetID":"openssf-scorecard-v5.7.0","project":"ossf/scorecard","ecosystem":"OpenSSF","reference":"ghcr.io/ossf/scorecard:v5.7.0","kind":"image","rootDigest":"sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f","isMultiArchIndex":true,"matchedRule":"openssf-scorecard-v5.7.0","expectedMethod":"keyless","overallStatus":"VERIFIED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":false,"hasIndexSignature":true,"hasPerPlatformSignature":false,"unsignedPlatforms":["linux/amd64","linux/arm64"],"unsignedBuildKitCount":0,"legacyCosignArtifactCount":0,"hasRFC3161TSA":true,"tsaBundleCount":1,"hasSLSAProvenance":false,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":false,"bundleResults":[{"scope":"index","bundleFile":"index_ref_00_bundle.json","subjectDigest":"sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f","verified":true,"method":"keyless","predicateType":"https://sigstore.dev/cosign/sign/v1","certificateSAN":"https://github.com/ossf/scorecard/.github/workflows/publishimage.yml@refs/tags/v5.7.0","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/ossf/scorecard","sourceRepositoryRef":"refs/tags/v5.7.0","buildConfigURI":"https://github.com/ossf/scorecard/.github/workflows/publishimage.yml@refs/tags/v5.7.0","sctVerified":true,"rekorLogIndex":3985424182,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-11-19T03:24:41Z"}]},{"targetID":"sigstore-cosign-v3.1.6","project":"sigstore/cosign","ecosystem":"Sigstore","reference":"ghcr.io/sigstore/cosign/cosign:v3.1.6","kind":"image","rootDigest":"sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769","isMultiArchIndex":true,"matchedRule":"sigstore-cosign-v3.1.6-dual","expectedMethod":"dual","overallStatus":"VERIFIED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":false,"hasIndexSignature":true,"hasPerPlatformSignature":true,"perPlatformSignedArches":["linux/amd64","linux/arm64"],"unsignedBuildKitCount":0,"legacyCosignArtifactCount":0,"hasRFC3161TSA":true,"tsaBundleCount":6,"hasSLSAProvenance":false,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":false,"bundleResults":[{"scope":"index","bundleFile":"index_ref_00_bundle.json","subjectDigest":"sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769","verified":true,"method":"keyless","predicateType":"https://sigstore.dev/cosign/sign/v1","certificateSAN":"keyless@projectsigstore.iam.gserviceaccount.com","certificateIssuer":"https://accounts.google.com","sctVerified":true,"rekorLogIndex":4112634719,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-11-25T21:58:21Z"},{"scope":"index","bundleFile":"index_ref_01_bundle.json","subjectDigest":"sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769","verified":true,"method":"key","predicateType":"https://sigstore.dev/cosign/sign/v1","publicKeyHint":"rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748=","configuredKeyHint":"rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748=","sctVerified":false,"rekorLogIndex":4112620103,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-11-25T21:57:49Z"},{"scope":"platform:linux/amd64","bundleFile":"plat_linux_amd64_ref_00_bundle.json","subjectDigest":"sha256:513fd126c4287646111bd8e40c52ec2f49d81e7a1021ee09cef3e456c359812e","verified":true,"method":"key","predicateType":"https://sigstore.dev/cosign/sign/v1","publicKeyHint":"rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748=","configuredKeyHint":"rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748=","sctVerified":false,"rekorLogIndex":4112623550,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-11-25T21:57:54Z"},{"scope":"platform:linux/amd64","bundleFile":"plat_linux_amd64_ref_01_bundle.json","subjectDigest":"sha256:513fd126c4287646111bd8e40c52ec2f49d81e7a1021ee09cef3e456c359812e","verified":true,"method":"keyless","predicateType":"https://sigstore.dev/cosign/sign/v1","certificateSAN":"keyless@projectsigstore.iam.gserviceaccount.com","certificateIssuer":"https://accounts.google.com","sctVerified":true,"rekorLogIndex":4112636533,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-11-25T21:58:26Z"},{"scope":"platform:linux/arm64","bundleFile":"plat_linux_arm64_v8_ref_00_bundle.json","subjectDigest":"sha256:1a3da5b8a0f9669d3a5758b598cfbe17e0a478163babfe713ed9f48187de78dd","verified":true,"method":"keyless","predicateType":"https://sigstore.dev/cosign/sign/v1","certificateSAN":"keyless@projectsigstore.iam.gserviceaccount.com","certificateIssuer":"https://accounts.google.com","sctVerified":true,"rekorLogIndex":4112637719,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-11-25T21:58:29Z"},{"scope":"platform:linux/arm64","bundleFile":"plat_linux_arm64_v8_ref_01_bundle.json","subjectDigest":"sha256:1a3da5b8a0f9669d3a5758b598cfbe17e0a478163babfe713ed9f48187de78dd","verified":true,"method":"key","predicateType":"https://sigstore.dev/cosign/sign/v1","publicKeyHint":"rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748=","configuredKeyHint":"rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748=","sctVerified":false,"rekorLogIndex":4112624032,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-11-25T21:57:59Z"}]},{"targetID":"sigstore-rekor-server-v1.6.6","project":"sigstore/rekor (server)","ecosystem":"Sigstore","reference":"ghcr.io/sigstore/rekor/rekor-server:v1.6.6","kind":"image","rootDigest":"sha256:a5205bef21b06ead0a0b1977ed7c262facdecda19f74177d9152110076883fde","isMultiArchIndex":true,"matchedRule":"sigstore-rekor-server-v1.6.6-dual","expectedMethod":"dual","overallStatus":"VERIFIED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":false,"hasIndexSignature":true,"hasPerPlatformSignature":false,"unsignedPlatforms":["linux/amd64","linux/arm64"],"unsignedBuildKitCount":2,"legacyCosignArtifactCount":0,"hasRFC3161TSA":true,"tsaBundleCount":1,"hasSLSAProvenance":true,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":false,"bundleResults":[{"scope":"index","bundleFile":"index_ref_00_bundle.json","subjectDigest":"sha256:a5205bef21b06ead0a0b1977ed7c262facdecda19f74177d9152110076883fde","verified":true,"method":"keyless","predicateType":"https://slsa.dev/provenance/v1","certificateSAN":"https://github.com/sigstore/rekor/.github/workflows/build_container.yml@refs/tags/v1.6.6","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/sigstore/rekor","sourceRepositoryRef":"refs/tags/v1.6.6","buildConfigURI":"https://github.com/sigstore/rekor/.github/workflows/release.yml@refs/tags/v1.6.6","sctVerified":true,"rekorLogIndex":4408724315,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":0,"verifiedTimestamp":"2026-12-14T22:24:30Z"},{"scope":"index","bundleFile":"index_ref_01_bundle.json","subjectDigest":"sha256:a5205bef21b06ead0a0b1977ed7c262facdecda19f74177d9152110076883fde","verified":true,"method":"key","predicateType":"https://sigstore.dev/cosign/sign/v1","publicKeyHint":"rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748=","configuredKeyHint":"rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748=","sctVerified":false,"rekorLogIndex":4408745230,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-12-14T22:25:21Z"}],"notes":["2 inline BuildKit attestation-manifest(s) present and UNSIGNED"]},{"targetID":"openssf-guac-v1.1.0","project":"guacsec/guac","ecosystem":"OpenSSF","reference":"ghcr.io/guacsec/guac:v1.1.0","kind":"image","rootDigest":"sha256:1d138a384016bd599e4add5fcd2d86a4ca98c1d859a98b31326a403aa47fcf9f","isMultiArchIndex":true,"matchedRule":"openssf-guac-v1.1.0","expectedMethod":"keyless","overallStatus":"VERIFIED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":true,"hasIndexSignature":true,"hasPerPlatformSignature":true,"perPlatformSignedArches":["linux/amd64","linux/arm64"],"unsignedBuildKitCount":0,"legacyCosignArtifactCount":1,"hasRFC3161TSA":true,"tsaBundleCount":3,"hasSLSAProvenance":false,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":true,"bundleResults":[{"scope":"index","bundleFile":"index_ref_00_bundle.json","subjectDigest":"sha256:1d138a384016bd599e4add5fcd2d86a4ca98c1d859a98b31326a403aa47fcf9f","verified":true,"method":"keyless","predicateType":"https://sigstore.dev/cosign/sign/v1","certificateSAN":"https://github.com/guacsec/guac/.github/workflows/release.yaml@refs/tags/v1.1.0","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/guacsec/guac","sourceRepositoryRef":"refs/tags/v1.1.0","buildConfigURI":"https://github.com/guacsec/guac/.github/workflows/release.yaml@refs/tags/v1.1.0","sctVerified":true,"rekorLogIndex":1097271296,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-03-13T18:36:47Z"},{"scope":"platform:linux/amd64","bundleFile":"plat_linux_amd64_ref_00_bundle.json","subjectDigest":"sha256:87ec231ea5548ff4f849af3567ce79a89b31b9f88dcbcf4dbc3eaffdadefab59","verified":true,"method":"keyless","predicateType":"https://sigstore.dev/cosign/sign/v1","certificateSAN":"https://github.com/guacsec/guac/.github/workflows/release.yaml@refs/tags/v1.1.0","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/guacsec/guac","sourceRepositoryRef":"refs/tags/v1.1.0","buildConfigURI":"https://github.com/guacsec/guac/.github/workflows/release.yaml@refs/tags/v1.1.0","sctVerified":true,"rekorLogIndex":1097271263,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-03-13T18:36:43Z"},{"scope":"platform:linux/arm64","bundleFile":"plat_linux_arm64_ref_00_bundle.json","subjectDigest":"sha256:503bb1b2fe56531b21e6efb11eb9d01c4751b861b270e1427e77c6681a31f015","verified":true,"method":"keyless","predicateType":"https://sigstore.dev/cosign/sign/v1","certificateSAN":"https://github.com/guacsec/guac/.github/workflows/release.yaml@refs/tags/v1.1.0","certificateIssuer":"https://token.actions.githubusercontent.com","sourceRepositoryURI":"https://github.com/guacsec/guac","sourceRepositoryRef":"refs/tags/v1.1.0","buildConfigURI":"https://github.com/guacsec/guac/.github/workflows/release.yaml@refs/tags/v1.1.0","sctVerified":true,"rekorLogIndex":1097271219,"rekorLogIDHex":"c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d","rekorHasInclusionProof":true,"rekorHasSET":true,"rfc3161TimestampCount":1,"verifiedTimestamp":"2026-03-13T18:36:38Z"}]},{"targetID":"google-osv-scanner-v2.8.0","project":"google/osv-scanner","ecosystem":"OpenSSF","reference":"ghcr.io/google/osv-scanner:v2.8.0","kind":"image","rootDigest":"sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e","isMultiArchIndex":true,"matchedRule":"google-osv-scanner-unsigned-control","expectedMethod":"expect-unsigned","overallStatus":"EXPECTED_UNSIGNED","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":false,"hasIndexSignature":false,"hasPerPlatformSignature":false,"unsignedBuildKitCount":2,"legacyCosignArtifactCount":0,"hasRFC3161TSA":false,"tsaBundleCount":0,"hasSLSAProvenance":false,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":false,"notes":["detected 2 UNSIGNED BuildKit attestation-manifest(s); explicitly not trusted"]},{"targetID":"cncf-flux-source-controller-v1.5.0","project":"fluxcd/source-controller","ecosystem":"CNCF","reference":"ghcr.io/fluxcd/source-controller:v1.5.0","kind":"image","rootDigest":"sha256:00cd9316a3790f3e212132f38c849f87d6e6eeca6272ec9557387be3cec054be","isMultiArchIndex":true,"matchedRule":"fluxcd-legacy-cosign-control","expectedMethod":"legacy-cosign","overallStatus":"LEGACY_SET_ONLY","nativeReferrersHTTP":404,"fallbackTagUsed":true,"orasEmptyTypeTrapHit":false,"hasIndexSignature":false,"hasPerPlatformSignature":false,"unsignedBuildKitCount":3,"legacyCosignArtifactCount":2,"hasRFC3161TSA":false,"tsaBundleCount":0,"hasSLSAProvenance":false,"hasSignedSBOM":false,"hasUnsignedLegacySBOM":false,"notes":["discovered legacy Cosign .sig/.att annotation tags (Rekor SET only; no OCI 1.1 Bundle v0.3, no Merkle inclusion proof, no RFC3161 TSA)"]}]},"tamper":{"generatedAt":"2026-12-17T09:47:55.83455Z","totalControls":12,"passedControls":12,"airGapEnforced":true,"outboundHTTPBlocked":0,"cases":[{"id":"NC-01","name":"1-bit artifact digest flip (zarf.yaml)","category":"Digest","targetSource":"zarf-init-v1beta1-v1.1.1","zarfIssueRef":"ZEP-0053","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"failed to verify signature: artifact does not match digest"},{"id":"NC-02","name":"Zarf #5743 documented SAN mismatch (release.yml vs v1beta1)","category":"Identity/OID","targetSource":"zarf-init-v1beta1-v1.1.1","zarfIssueRef":"zarf#5743","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SAN value \"https://github.com/zarf-dev/zarf/.github/workflows/release.yml@refs..."},{"id":"NC-03","name":"Reusable-workflow source_repository_ref OID spoof guard","category":"Identity/OID","targetSource":"zarf-init-v1beta1-v1.1.1","zarfIssueRef":"zarf#5743 (OID .1.14)","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"failed to verify certificate identity: no matching CertificateIdentity found, last error: expected SourceRepositoryRef to be \"refs/tags/v9.9.9-expected-release\", got \"refs/tags/..."},{"id":"NC-04","name":"Wrong OIDC issuer (Google vs GitHub Actions)","category":"Identity/OID","targetSource":"openssf-scorecard-v5.7.0","zarfIssueRef":"zarf#4899","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"failed to verify certificate identity: no matching CertificateIdentity found, last error: expected issuer value \"https://accounts.google.com\", got \"https://token.actions.githubu..."},{"id":"NC-05","name":"Wrong static/KMS key (rekor repo stale cosign.pub vs GCP KMS)","category":"Key","targetSource":"sigstore-rekor-server-v1.6.6","zarfIssueRef":"Deliverable #4 (Rekor)","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"public key hint mismatch: bundle hint=rbgIqwcUgkJ7ehNbmfZAWAVTdXxGRUtJ1tryJ8Ga748= vs configured rekor_repo_stale_cosign.pub hint=NNAZfINKAoKB179OAVRQysVjVTd+nEEuj8M98HqKMc0= | ..."},{"id":"NC-06","name":"Stripped Rekor tlog \u0026 TSA (no verified observer timestamp)","category":"Rekor/TSA","targetSource":"zarf-init-v1beta1-v1.1.1","zarfIssueRef":"ZEP-0053","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"failed to verify timestamps: threshold not met for verified signed \u0026 log entry integrated timestamps: 0 \u003c 1; error: %!w(\u003cnil\u003e)"},{"id":"NC-07","name":"Corrupted Rekor Merkle inclusion proof (valid SET kept)","category":"Rekor/TSA","targetSource":"openssf-oss-crs-runner-latest","zarfIssueRef":"ZEP-0053","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"failed to verify log inclusion: calculated root: [102 161 196 216 88 56 129 208 183 237 136 12 172 136 156 5 52 228 165 185 15 181 119 38 228 23 139 165 210 29 87 127]  does not..."},{"id":"NC-08","name":"Missing Rekor log keyID diagnostic on stale trusted_root","category":"Rekor/TSA","targetSource":"zarf-init-v1beta1-v1.1.1","zarfIssueRef":"zarf#5823","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"rekor log keyID c0d23d6ad406973f9559f3ba2d1ca01f84147d8ffc5b8445c224f98b9591801d (logIndex=4431671962) is absent from trusted_root.json (available: cf1199155bddd051268d1f16ac5c0c75c009f6fb5a63f4177f8e18d7051e3fa0); refresh trusted root or supply matching custom Rekor key (#5823)"},{"id":"NC-09","name":"Unsigned BuildKit attestation-manifest rejected (osv-scanner)","category":"Policy","targetSource":"google-osv-scanner-v2.8.0","zarfIssueRef":"ZEP-0080","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"2 unsigned BuildKit attestation-manifests present; rejected (no Sigstore bundles found)"},{"id":"NC-10","name":"Unmatched image glob rejected by fail-closed policy","category":"Policy","targetSource":"ghcr.io/untrusted/sidecar:v1.0.0","zarfIssueRef":"ZEP-0038 (proposals#40)","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"unmatched artifact \"ghcr.io/untrusted/sidecar:v1.0.0\" rejected by fail-closed policy (ZEP-0038)"},{"id":"NC-11","name":"Pre-signature Build.ProvenanceFiles smuggling blocked","category":"Policy","targetSource":"synthetic-zarf-pkg","zarfIssueRef":"layout/package.go:1034","expectedOutcome":"REJECT","actualOutcome":"REJECTED","passed":true,"evidence":"un-checksummed smuggled file \"components/smuggled.sh\" rejected (signatureVerified=false; Build.ProvenanceFiles cannot bypass integrity before signature verification)"},{"id":"NC-12","name":"AWS KMS key + Rekor + TSA offline verify (0 outbound HTTP)","category":"AirGap","targetSource":"zarf-agent-v1.1.1","zarfIssueRef":"cosign.go:436-448","expectedOutcome":"PASS_OFFLINE","actualOutcome":"PASS_OFFLINE","passed":true,"evidence":"verified=true, rekorLogIndex=4431657786, tsaCount=1, outboundHTTP=0 (PoisonTransport active)"}]},"mirror":{"generatedAt":"2026-12-17T09:47:55.83455Z","targetArch":"linux/amd64","evaluatedTargets":9,"signedTargets":7,"kyvernoStandardPass":4,"kyvernoFailIndexOnly":3,"zep0080BridgePass":7,"rows":[{"targetID":"zarf-agent-v1.1.1","project":"zarf-dev/zarf (agent)","ecosystem":"Zarf","reference":"ghcr.io/zarf-dev/zarf/agent:v1.1.1","isMultiArchIndex":true,"archCount":2,"selectedPlatform":"linux/amd64","platformDigest":"sha256:d248eff1120b3a474d924c8f83394ffdfab03aa48f60920ec211696a732141ae","indexDigest":"sha256:2c680d2675f3a4677111d5d381578b78d878609f4ba8ef4942691e3152b56dd2","zarfMutatedRef":"127.0.0.1:31999/zarf-dev/zarf/agent:v1.1.1-zarf-2203613481","allArchPayloadBytes":122651220,"singleArchPayloadBytes":64403851,"singleArchSavingsPct":47.490248364427195,"indexEvidenceBytes":1607,"platformReferrersFound":0,"indexReferrersFound":1,"ociLayoutWritten":true,"ociLayoutBlobCount":6,"indexMembershipVerified":true,"bridgeCryptographicallyVerified":true,"bridgeVerifiedBundles":1,"kyvernoStandardOutcome":"FAIL_INDEX_ONLY","zep0080BridgeOutcome":"PASS_VIA_INDEX_BRIDGE","fullMultiArchOutcome":"PASS","recommendedUpstreamFix":"Sign each platform manifest digest alongside the multi-arch index in CI (~5-11 KB/arch) so stock Kyverno verifyImages passes under single-arch Zarf air-gap mirror."},{"targetID":"zarf-component-agent-v1.1.1","project":"zarf-dev/zarf (init component)","ecosystem":"Zarf","reference":"ghcr.io/zarf-dev/components/init/zarf-agent:v1.1.1","isMultiArchIndex":false,"archCount":1,"selectedPlatform":"linux/amd64","platformDigest":"sha256:9d8abfd3a1bd63137510afeeb8967c880f4ab7cf1b5e8d8a1622c1054af8aed3","indexDigest":"sha256:9d8abfd3a1bd63137510afeeb8967c880f4ab7cf1b5e8d8a1622c1054af8aed3","zarfMutatedRef":"127.0.0.1:31999/zarf-dev/components/init/zarf-agent:v1.1.1-zarf-753923056","allArchPayloadBytes":20249,"singleArchPayloadBytes":20249,"singleArchSavingsPct":0,"indexEvidenceBytes":0,"platformReferrersFound":1,"indexReferrersFound":1,"ociLayoutWritten":true,"ociLayoutBlobCount":4,"indexMembershipVerified":true,"bridgeCryptographicallyVerified":false,"bridgeVerifiedBundles":0,"kyvernoStandardOutcome":"PASS","zep0080BridgeOutcome":"PASS","fullMultiArchOutcome":"PASS","recommendedUpstreamFix":"Per-platform signing already satisfies air-gap Kyverno! Enable Sigstore SigningConfig/RFC3161 TSA timestamps."},{"targetID":"openssf-oss-crs-runner-latest","project":"ossf/oss-crs-actions (runner)","ecosystem":"OpenSSF","reference":"ghcr.io/ossf/oss-crs-runner:latest","isMultiArchIndex":false,"archCount":1,"selectedPlatform":"linux/amd64","platformDigest":"sha256:4529378827139d16e3a79246e8a4e141a1ffa354cbb373848caf544c9a52105c","indexDigest":"sha256:4529378827139d16e3a79246e8a4e141a1ffa354cbb373848caf544c9a52105c","zarfMutatedRef":"127.0.0.1:31999/ossf/oss-crs-runner:latest-zarf-2872577438","allArchPayloadBytes":314922827,"singleArchPayloadBytes":314922827,"singleArchSavingsPct":0,"indexEvidenceBytes":0,"platformReferrersFound":3,"indexReferrersFound":3,"ociLayoutWritten":true,"ociLayoutBlobCount":8,"indexMembershipVerified":true,"bridgeCryptographicallyVerified":false,"bridgeVerifiedBundles":0,"kyvernoStandardOutcome":"PASS","zep0080BridgeOutcome":"PASS","fullMultiArchOutcome":"PASS","recommendedUpstreamFix":"Reference-grade for air-gap Kyverno (per-platform OCI 1.1 bundles + TSA + Rekor)."},{"targetID":"openssf-scorecard-v5.7.0","project":"ossf/scorecard","ecosystem":"OpenSSF","reference":"ghcr.io/ossf/scorecard:v5.7.0","isMultiArchIndex":true,"archCount":2,"selectedPlatform":"linux/amd64","platformDigest":"sha256:69be4ad686d1657180888c516cb2561327b6a63a1ddc58937920e058a2451d37","indexDigest":"sha256:70b14bcf41b0a1dda48742257a95bf284f81a6dca866e5c96e3f533bb102666f","zarfMutatedRef":"127.0.0.1:31999/ossf/scorecard:v5.7.0-zarf-985342196","allArchPayloadBytes":67170906,"singleArchPayloadBytes":35292284,"singleArchSavingsPct":47.458972788010335,"indexEvidenceBytes":810,"platformReferrersFound":0,"indexReferrersFound":1,"ociLayoutWritten":true,"ociLayoutBlobCount":6,"indexMembershipVerified":true,"bridgeCryptographicallyVerified":true,"bridgeVerifiedBundles":1,"kyvernoStandardOutcome":"FAIL_INDEX_ONLY","zep0080BridgeOutcome":"PASS_VIA_INDEX_BRIDGE","fullMultiArchOutcome":"PASS","recommendedUpstreamFix":"Sign each platform manifest digest alongside the multi-arch index in CI (~5-11 KB/arch) so stock Kyverno verifyImages passes under single-arch Zarf air-gap mirror."},{"targetID":"sigstore-cosign-v3.1.6","project":"sigstore/cosign","ecosystem":"Sigstore","reference":"ghcr.io/sigstore/cosign/cosign:v3.1.6","isMultiArchIndex":true,"archCount":6,"selectedPlatform":"linux/amd64","platformDigest":"sha256:513fd126c4287646111bd8e40c52ec2f49d81e7a1021ee09cef3e456c359812e","indexDigest":"sha256:7d08ec40d6f6fd9ced81a498c367ee6d4dd90d73218f58a791f78661bdbef769","zarfMutatedRef":"127.0.0.1:31999/sigstore/cosign/cosign:v3.1.6-zarf-958261921","allArchPayloadBytes":386822613,"singleArchPayloadBytes":67792345,"singleArchSavingsPct":82.47456515682035,"indexEvidenceBytes":1895,"platformReferrersFound":2,"indexReferrersFound":2,"ociLayoutWritten":true,"ociLayoutBlobCount":12,"indexMembershipVerified":true,"bridgeCryptographicallyVerified":true,"bridgeVerifiedBundles":2,"kyvernoStandardOutcome":"PASS","zep0080BridgeOutcome":"PASS","fullMultiArchOutcome":"PASS","recommendedUpstreamFix":"Reference-grade for air-gap Kyverno (per-platform OCI 1.1 bundles + TSA + Rekor)."},{"targetID":"sigstore-rekor-server-v1.6.6","project":"sigstore/rekor (server)","ecosystem":"Sigstore","reference":"ghcr.io/sigstore/rekor/rekor-server:v1.6.6","isMultiArchIndex":true,"archCount":2,"selectedPlatform":"linux/amd64","platformDigest":"sha256:30ffec87a33db34c3d8c039c7422f1c56cfb91a7beefee25521c05b8521cfaea","indexDigest":"sha256:a5205bef21b06ead0a0b1977ed7c262facdecda19f74177d9152110076883fde","zarfMutatedRef":"127.0.0.1:31999/sigstore/rekor/rekor-server:v1.6.6-zarf-4282489561","allArchPayloadBytes":91334746,"singleArchPayloadBytes":47482686,"singleArchSavingsPct":48.01246176345637,"indexEvidenceBytes":1609,"platformReferrersFound":0,"indexReferrersFound":2,"ociLayoutWritten":true,"ociLayoutBlobCount":8,"indexMembershipVerified":true,"bridgeCryptographicallyVerified":true,"bridgeVerifiedBundles":2,"kyvernoStandardOutcome":"FAIL_INDEX_ONLY","zep0080BridgeOutcome":"PASS_VIA_INDEX_BRIDGE","fullMultiArchOutcome":"PASS","recommendedUpstreamFix":"Sign each platform manifest digest alongside the multi-arch index in CI (~5-11 KB/arch) so stock Kyverno verifyImages passes under single-arch Zarf air-gap mirror."},{"targetID":"openssf-guac-v1.1.0","project":"guacsec/guac","ecosystem":"OpenSSF","reference":"ghcr.io/guacsec/guac:v1.1.0","isMultiArchIndex":true,"archCount":2,"selectedPlatform":"linux/amd64","platformDigest":"sha256:87ec231ea5548ff4f849af3567ce79a89b31b9f88dcbcf4dbc3eaffdadefab59","indexDigest":"sha256:1d138a384016bd599e4add5fcd2d86a4ca98c1d859a98b31326a403aa47fcf9f","zarfMutatedRef":"127.0.0.1:31999/guacsec/guac:v1.1.0-zarf-2978606453","allArchPayloadBytes":502226891,"singleArchPayloadBytes":261131001,"singleArchSavingsPct":48.00537253589633,"indexEvidenceBytes":743,"platformReferrersFound":1,"indexReferrersFound":1,"ociLayoutWritten":true,"ociLayoutBlobCount":8,"indexMembershipVerified":true,"bridgeCryptographicallyVerified":true,"bridgeVerifiedBundles":1,"kyvernoStandardOutcome":"PASS","zep0080BridgeOutcome":"PASS","fullMultiArchOutcome":"PASS","recommendedUpstreamFix":"Per-platform signing already satisfies air-gap Kyverno! Replace unsigned legacy .sbom tag with signed SPDX/CycloneDX OCI 1.1 referrer."},{"targetID":"google-osv-scanner-v2.8.0","project":"google/osv-scanner","ecosystem":"OpenSSF","reference":"ghcr.io/google/osv-scanner:v2.8.0","isMultiArchIndex":true,"archCount":2,"selectedPlatform":"linux/amd64","platformDigest":"sha256:50fc3820dc8119bb4475c8d2ae4a0c9483b66335595a9e0efa4dad230faa5b90","indexDigest":"sha256:ac5adadd5ad1bedcb2b09b68f7955084237754dbcc2cb77220fdb05d3d71cb7e","zarfMutatedRef":"127.0.0.1:31999/google/osv-scanner:v2.8.0-zarf-688353563","allArchPayloadBytes":204695296,"singleArchPayloadBytes":104851498,"singleArchSavingsPct":48.77679162690676,"indexEvidenceBytes":1611,"platformReferrersFound":0,"indexReferrersFound":0,"ociLayoutWritten":true,"ociLayoutBlobCount":4,"indexMembershipVerified":true,"bridgeCryptographicallyVerified":false,"bridgeVerifiedBundles":0,"kyvernoStandardOutcome":"FAIL_UNSIGNED","zep0080BridgeOutcome":"FAIL_UNSIGNED","fullMultiArchOutcome":"FAIL_UNSIGNED","recommendedUpstreamFix":"Sign both multi-arch index and per-platform digests with Cosign v3 Sigstore bundles + TSA; do not rely on unsigned BuildKit attestation-manifests."},{"targetID":"cncf-flux-source-controller-v1.5.0","project":"fluxcd/source-controller","ecosystem":"CNCF","reference":"ghcr.io/fluxcd/source-controller:v1.5.0","isMultiArchIndex":true,"archCount":3,"selectedPlatform":"linux/amd64","platformDigest":"sha256:545073fc2cadcdad6e337ace2dcb08da637953e6aada44f99392bf47be1219fb","indexDigest":"sha256:00cd9316a3790f3e212132f38c849f87d6e6eeca6272ec9557387be3cec054be","zarfMutatedRef":"127.0.0.1:31999/fluxcd/source-controller:v1.5.0-zarf-3763324300","allArchPayloadBytes":107382885,"singleArchPayloadBytes":37513057,"singleArchSavingsPct":65.06607454251206,"indexEvidenceBytes":2382,"platformReferrersFound":0,"indexReferrersFound":0,"ociLayoutWritten":true,"ociLayoutBlobCount":4,"indexMembershipVerified":true,"bridgeCryptographicallyVerified":false,"bridgeVerifiedBundles":0,"kyvernoStandardOutcome":"FAIL_LEGACY_ONLY","zep0080BridgeOutcome":"FAIL_LEGACY_ONLY","fullMultiArchOutcome":"FAIL_LEGACY_ONLY","recommendedUpstreamFix":"Upgrade release pipeline to Cosign v3 OCI 1.1 Sigstore bundles with Rekor inclusion proofs + RFC3161 TSA for offline verification."}]},"roots":{"leftPath":"corpus/trust_roots/zarf_v1.1.1_embedded_trusted_root.json","rightPath":"corpus/trust_roots/sigstore_public_tuf_2026-12-17.trusted_root.json","leftSHA256":"6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66","rightSHA256":"6494e21ea73fa7ee769f85f57d5a3e6a08725eae1e38c755fc3517c9e6bc0b66","byteIdentical":true,"summary":"byteIdentical=true | left(2 tlogs, 2 ctlogs, 2 CAs, 1 TSAs) vs right(2 tlogs, 2 ctlogs, 2 CAs, 1 TSAs)"}};
+    const targets = DATA.verify.targets || [];
+    const mirrorById = Object.fromEntries((DATA.mirror.rows || []).map(r => [r.targetID, r]));
+    const tamperCases = DATA.tamper.cases || [];
+
+    let activeEco = "ALL";
+    let activeTargetId = targets.length ? targets[0].targetID : "";
+    let activeMode = "stock";
+    let activeTamperCat = "ALL";
+
+    function fmtMB(bytes) {
+      if (!bytes) return "N/A";
+      return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+    }
+
+    function statusTag(status) {
+      if (status === "VERIFIED" || status === "PASS") return '<span class="tag tag-ok">' + status + '</span>';
+      if (status === "PASS_VIA_INDEX_BRIDGE") return '<span class="tag tag-info">BRIDGE PASS</span>';
+      if (status === "FAIL_INDEX_ONLY") return '<span class="tag tag-warn">FAIL INDEX-ONLY</span>';
+      if (status === "EXPECTED_UNSIGNED" || status === "FAIL_UNSIGNED") return '<span class="tag tag-bad">UNSIGNED</span>';
+      return '<span class="tag tag-muted">' + status + '</span>';
+    }
+
+    function renderHeroTable() {
+      const tbody = document.querySelector("#heroTargetTable tbody");
+      tbody.innerHTML = targets.map(t => {
+        const perArch = t.hasPerPlatformSignature ? '<span class="tag tag-ok">Yes</span>' :
+          (t.hasIndexSignature ? '<span class="tag tag-warn">Index only</span>' : '<span class="tag tag-muted">None</span>');
+        const method = t.expectedMethod === "keyless" ? "Fulcio" :
+          (t.expectedMethod === "key" ? "KMS" : t.expectedMethod);
+        return '<tr data-id="' + t.targetID + '">' +
+          '<td><strong>' + t.project + '</strong></td>' +
+          '<td><code>' + method + '</code></td>' +
+          '<td>' + perArch + '</td>' +
+          '<td>' + statusTag(t.overallStatus) + '</td>' +
+          '</tr>';
+      }).join("");
+      tbody.querySelectorAll("tr").forEach(tr => {
+        tr.addEventListener("click", () => {
+          activeEco = "ALL";
+          activeTargetId = tr.dataset.id;
+          syncEcoButtons();
+          populateSelect();
+          renderDetail();
+          document.getElementById("workbench").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+    }
+
+    function syncEcoButtons() {
+      document.querySelectorAll("#ecoFilter .pill-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.eco === activeEco);
+      });
+    }
+
+    function populateSelect() {
+      const sel = document.getElementById("targetSelect");
+      const filtered = activeEco === "ALL" ? targets : targets.filter(t => t.ecosystem === activeEco);
+      if (!filtered.some(t => t.targetID === activeTargetId) && filtered.length) {
+        activeTargetId = filtered[0].targetID;
+      }
+      sel.innerHTML = filtered.map(t =>
+        '<option value="' + t.targetID + '"' + (t.targetID === activeTargetId ? ' selected' : '') + '>' +
+        t.project + ' (' + t.ecosystem + ' · ' + t.expectedMethod + ')' +
+        '</option>'
+      ).join("");
+    }
+
+    function computeAdmissionVerdict(t, m) {
+      if (!m) {
+        return {
+          badge: statusTag(t.overallStatus),
+          summary: "Zarf OCI package verified signature-first via embedded zarf.bundle.sig + multi-doc aggregateChecksum before layer extraction."
+        };
+      }
+      if (activeMode === "stock") {
+        return {
+          badge: statusTag(m.kyvernoStandardOutcome),
+          summary: m.kyvernoStandardOutcome === "PASS"
+            ? "Stock Kyverno verifyImages passes against single-arch mutated ref (" + m.zarfMutatedRef + ")."
+            : (m.kyvernoStandardOutcome === "FAIL_INDEX_ONLY"
+              ? "Stock Kyverno FAILS (FAIL_INDEX_ONLY): linux/amd64 manifest has 0 referrers even though the multi-arch index is signed."
+              : "Rejected fail-closed: " + m.kyvernoStandardOutcome + ".")
+        };
+      }
+      if (activeMode === "bridge") {
+        return {
+          badge: statusTag(m.zep0080BridgeOutcome),
+          summary: m.zep0080BridgeOutcome === "PASS_VIA_INDEX_BRIDGE"
+            ? "ZEP-0080 read-back bridge PASSES offline: reads " + m.indexEvidenceBytes + " B image-index-evidence.v1 via oras-go Predecessors and verifies " + m.bridgeVerifiedBundles + " index bundle(s) with sigstore-go."
+            : (m.zep0080BridgeOutcome === "PASS"
+              ? "Passes natively without needing bridge fallback (platform manifest already signed)."
+              : "Still rejected fail-closed (" + m.zep0080BridgeOutcome + ").")
+        };
+      }
+      
+      const isSigned = t.overallStatus === "VERIFIED";
+      return {
+        badge: isSigned ? '<span class="tag tag-ok">PASS NATIVE</span>' : statusTag(m.kyvernoStandardOutcome),
+        summary: isSigned
+          ? "With upstream per-platform signing (~5 to 11 KB/arch), stock Kyverno passes natively on single-arch Zarf mirrors while keeping " + (m.singleArchSavingsPct ? m.singleArchSavingsPct.toFixed(1) + "%" : "full") + " payload efficiency."
+          : "Requires upstream Cosign v3 keyless signing first (" + m.recommendedUpstreamFix + ")."
+      };
+    }
+
+    function renderDetail() {
+      const t = targets.find(x => x.targetID === activeTargetId) || targets[0];
+      if (!t) return;
+      const m = mirrorById[t.targetID];
+      const adm = computeAdmissionVerdict(t, m);
+      const bundles = t.bundleResults || [];
+      const sctCount = bundles.filter(b => b.sctVerified).length;
+
+      const savingsStr = m && m.singleArchSavingsPct > 0
+        ? m.singleArchSavingsPct.toFixed(1) + "% (" + fmtMB(m.singleArchPayloadBytes) + " vs " + fmtMB(m.allArchPayloadBytes) + ")"
+        : (m ? "Single manifest (" + fmtMB(m.singleArchPayloadBytes) + ")" : "Zarf Package (amd64 + arm64)");
+
+      const ghcrTrap = t.orasEmptyTypeTrapHit
+        ? "HTTP " + t.nativeReferrersHTTP + " + empty.v1+json trap"
+        : (t.nativeReferrersHTTP ? "HTTP " + t.nativeReferrersHTTP + " -> fallback tag" : "Embedded OCI layer");
+
+      document.getElementById("wbDetail").innerHTML =
+        '<div class="card-hd">' +
+          '<div>' +
+            '<div class="card-title" style="font-size:16px;">' + t.project + '</div>' +
+            '<div class="mono-line">' + t.reference + '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:6px;align-items:center;">' + statusTag(t.overallStatus) + adm.badge + '</div>' +
+        '</div>' +
+        '<div class="detail-metrics">' +
+          '<div class="d-box"><div class="d-k">Bundles Verified</div><div class="d-v">' + bundles.filter(b => b.verified).length + ' / ' + bundles.length + ' (0 HTTP)</div></div>' +
+          '<div class="d-box"><div class="d-k">CTLog SCT / TSA</div><div class="d-v">' + sctCount + ' SCT · ' + t.tsaBundleCount + ' TSA</div></div>' +
+          '<div class="d-box"><div class="d-k">GHCR Referrers</div><div class="d-v" style="font-size:12px;">' + ghcrTrap + '</div></div>' +
+          '<div class="d-box"><div class="d-k">Single-Arch Savings</div><div class="d-v" style="font-size:12px;">' + savingsStr + '</div></div>' +
+        '</div>' +
+        '<div style="padding:10px 13px;border-radius:9px;background:var(--accent-soft);border:1px solid var(--accent-border);font-size:12.5px;margin-bottom:13px;">' +
+          '<strong>Admission Verdict:</strong> ' + adm.summary +
+        '</div>' +
+        '<div class="kv-list">' +
+          '<div class="kv-item"><span>Policy Rule (#4899)</span><code>' + t.matchedRule + '</code> (' + t.expectedMethod + ')</div>' +
+          '<div class="kv-item"><span>Root Digest</span><code>' + t.rootDigest.slice(0, 34) + '...</code></div>' +
+          '<div class="kv-item"><span>Zarf Mutated Air-Gap Ref</span><code>' + (m ? m.zarfMutatedRef : 'N/A (OCI Zarf Package)') + '</code></div>' +
+          '<div class="kv-item"><span>ZEP-0080 Index Evidence</span><code>' + (m && m.indexEvidenceBytes ? m.indexEvidenceBytes + ' bytes (OCI layout verified)' : 'Not required') + '</code></div>' +
+        '</div>' +
+        '<div class="control-label" style="margin-bottom:8px;">Cryptographic Sigstore v0.3 Bundle Receipts (' + bundles.length + ')</div>' +
+        (bundles.length ? bundles.map(b =>
+          '<div class="bundle-box">' +
+            '<div class="bundle-hd">' +
+              '<strong>' + b.scope + ' · <code>' + b.bundleFile + '</code></strong>' +
+              '<span class="tag ' + (b.verified ? 'tag-ok' : 'tag-bad') + '">' + (b.verified ? 'VERIFIED' : 'FAILED') + '</span>' +
+            '</div>' +
+            '<div class="mono-line">Identity/Key: ' + (b.certificateSAN || ('SPKI ' + b.publicKeyHint)) + '</div>' +
+            '<div class="mono-line">Rekor logIndex=' + b.rekorLogIndex + ' · Merkle=' + b.rekorHasInclusionProof + ' · SCT=' + b.sctVerified + ' · TSA=' + b.rfc3161TimestampCount + ' · Time=' + b.verifiedTimestamp + '</div>' +
+          '</div>'
+        ).join("") : '<div class="bundle-box">No Sigstore v0.3 bundles present (' + (t.notes || []).join("; ") + ').</div>') +
+        ((t.notes && t.notes.length) ? '<div style="margin-top:8px;font-size:12px;color:var(--muted);"><strong>Audit Notes:</strong> ' + t.notes.join(" · ") + '</div>' : '');
+    }
+
+    function renderTamper() {
+      const cats = ["ALL", ...new Set(tamperCases.map(c => c.category))];
+      document.getElementById("tamperFilter").innerHTML = cats.map(c =>
+        '<button class="pill-btn' + (c === activeTamperCat ? ' active' : '') + '" data-cat="' + c + '" type="button">' + c + '</button>'
+      ).join("");
+      document.querySelectorAll("#tamperFilter .pill-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          activeTamperCat = b.dataset.cat;
+          renderTamper();
+        });
+      });
+
+      const rows = activeTamperCat === "ALL" ? tamperCases : tamperCases.filter(c => c.category === activeTamperCat);
+      document.querySelector("#tamperTable tbody").innerHTML = rows.map(c =>
+        '<tr>' +
+          '<td><code>' + c.id + '</code></td>' +
+          '<td><span class="tag tag-muted">' + c.category + '</span></td>' +
+          '<td><code>' + c.zarfIssueRef + '</code></td>' +
+          '<td><strong>' + c.name + '</strong><div style="font-size:11.5px;color:var(--subtle);">' + c.targetSource + '</div></td>' +
+          '<td class="mono-line">' + c.evidence + '</td>' +
+          '<td><span class="tag tag-ok">' + c.actualOutcome + '</span></td>' +
+        '</tr>'
+      ).join("");
+    }
+
+    document.querySelectorAll("#ecoFilter .pill-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        activeEco = b.dataset.eco;
+        syncEcoButtons();
+        populateSelect();
+        renderDetail();
+      });
+    });
+
+    document.getElementById("targetSelect").addEventListener("change", e => {
+      activeTargetId = e.target.value;
+      renderDetail();
+    });
+
+    document.querySelectorAll("#modeSelector .mode-card").forEach(el => {
+      el.addEventListener("click", () => {
+        activeMode = el.dataset.mode;
+        document.querySelectorAll("#modeSelector .mode-card").forEach(x => x.classList.toggle("active", x === el));
+        renderDetail();
+      });
+    });
+
+    document.getElementById("copyReceiptBtn").addEventListener("click", () => {
+      const t = targets.find(x => x.targetID === activeTargetId);
+      const m = mirrorById[activeTargetId];
+      const txt = [
+        "Zarf Air-Gap Offline Verification Card (sigstore-go v1.3.0, 0 HTTP)",
+        "Target: " + t.reference,
+        "Status: " + t.overallStatus + " | Method: " + t.expectedMethod + " | Bundles: " + (t.bundleResults || []).length,
+        "GHCR /referrers/: HTTP " + t.nativeReferrersHTTP + " | empty.v1+json trap: " + t.orasEmptyTypeTrapHit,
+        m ? ("Single-Arch Savings: " + m.singleArchSavingsPct.toFixed(1) + "% | Stock Kyverno: " + m.kyvernoStandardOutcome + " | ZEP-0080 Bridge: " + m.zep0080BridgeOutcome) : "Zarf Package: signature-first aggregateChecksum verified",
+        "Repo: https://github.com/ashum9/zarf-airgap-trust"
+      ].join("\n");
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById("copyReceiptBtn");
+        btn.textContent = "Copied Offline Verification Card";
+        setTimeout(() => { btn.textContent = "Copy Offline Verification Card"; }, 1800);
+      });
+    });
+
+    renderHeroTable();
+    populateSelect();
+    renderDetail();
+    renderTamper();
+  </script>
+</body>
+</html>

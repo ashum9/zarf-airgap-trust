@@ -1,0 +1,56 @@
+{
+  "spec": {
+    "id": "zarf-init-v1beta1-v1.1.1",
+    "project": "zarf-dev/zarf (init v1beta1)",
+    "ecosystem": "Zarf",
+    "reference": "ghcr.io/zarf-dev/packages/v1beta1/init:v1.1.1",
+    "kind": "zarf-package",
+    "description": "Zarf v1.1.1 default v1beta1 init package (embedded zarf.bundle.sig via reusable publish-v1beta1-init-package.yml, #5743 SAN mismatch, 0 TSA)",
+    "preferredArch": "amd64"
+  },
+  "harvestedAt": "2026-12-17T09:46:49.889019Z",
+  "registry": "ghcr.io",
+  "repository": "zarf-dev/packages/v1beta1/init",
+  "tag": "v1.1.1",
+  "rootDigest": "sha256:5df0fcac203149800887d624efbf03d736a667267be411bcb928c7a93628bcd1",
+  "rootMediaType": "application/vnd.oci.image.index.v1+json",
+  "rootSize": 495,
+  "rootManifestFile": "root_manifest.json",
+  "isMultiArchIndex": true,
+  "nativeReferrersHTTP": 404,
+  "fallbackTagUsed": true,
+  "zarfEmbeddedPackages": [
+    {
+      "platform": "amd64/multi",
+      "manifestDigest": "sha256:a8a07931649c6dae056da1daf50b8185d3830d0ce2216289c79f2bc18cb71ba1",
+      "manifestFile": "zarf_amd64_multi_manifest.json",
+      "zarfYAMLFile": "zarf_amd64_multi_zarf.yaml",
+      "zarfYAMLSHA256": "30d090901e949e5c287bf2f6ca692918ceb0fb23c8a8ae6882a982e648d877a5",
+      "bundleSigFile": "zarf_amd64_multi_zarf.bundle.sig",
+      "checksumsFile": "zarf_amd64_multi_checksums.txt",
+      "apiVersion": "zarf.dev/v1beta1",
+      "hasBundleSig": true,
+      "hasLegacySig": false,
+      "isSkeleton": false,
+      "layerCount": 46,
+      "totalLayerBytes": 421043767
+    },
+    {
+      "platform": "arm64/multi",
+      "manifestDigest": "sha256:995f7e2fcdfcd016213a0f7a0b08eaabf51722c042eddfe28aadc4da9b25a510",
+      "manifestFile": "zarf_arm64_multi_manifest.json",
+      "zarfYAMLFile": "zarf_arm64_multi_zarf.yaml",
+      "zarfYAMLSHA256": "fadb0050f4fbd3c7b8aa3e488c4fddd61483b8448afb2c8bf8bcdf1cf34737f2",
+      "bundleSigFile": "zarf_arm64_multi_zarf.bundle.sig",
+      "checksumsFile": "zarf_arm64_multi_checksums.txt",
+      "apiVersion": "zarf.dev/v1beta1",
+      "hasBundleSig": true,
+      "hasLegacySig": false,
+      "isSkeleton": false,
+      "layerCount": 46,
+      "totalLayerBytes": 389903157
+    }
+  ],
+  "totalAllArchImageBytes": 810946924,
+  "singleArchImageBytes": 421043767
+}

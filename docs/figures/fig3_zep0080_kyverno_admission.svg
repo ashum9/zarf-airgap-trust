@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="674" viewBox="0 0 1240 674">
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 20px; font-weight: 700; }
+    .sub { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 12px; }
+    .th { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.4px; }
+    .cell { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 11.5px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10px; }
+    .pill { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10px; font-weight: 700; }
+    .foot { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 10.5px; }
+  </style>
+  <rect x="0" y="0" width="1240" height="674" rx="10" fill="#FAFAF8" stroke="#E2E0D8" stroke-width="1"/>
+  <text x="28" y="38" class="title" fill="#18181B">ZEP-0080 Single-Arch Air-Gap Extraction vs Kyverno Admission Verification</text>
+  <text x="28" y="60" class="sub" fill="#52525B">Answering @AustinAbro321's Dec 16 zarf-dev/proposals#81 review (linux/amd64, 7 signed / 9 total) | Stock Kyverno PASS: 4/7 | FAIL_INDEX_ONLY: 3 | ZEP-0080 Bridge: 7/7 signed</text>
+  <rect x="20" y="84" width="1200" height="34" rx="5" fill="#F1EFEA"/>
+  <text x="28" y="105" class="th" fill="#3F3F46">TARGET IMAGE &amp; EXACT ZARF v1.1.1 MUTATED REF</text>
+  <text x="448" y="105" class="th" fill="#3F3F46">ARCHES</text>
+  <text x="518" y="105" class="th" fill="#3F3F46">SINGLE-ARCH SAVINGS</text>
+  <text x="708" y="105" class="th" fill="#3F3F46">IDX BYTES</text>
+  <text x="794" y="105" class="th" fill="#3F3F46">STOCK KYVERNO</text>
+  <text x="942" y="105" class="th" fill="#3F3F46">ZEP-0080 BRIDGE</text>
+  <text x="1132" y="105" class="th" fill="#3F3F46">OCI LAYOUT</text>
+  <rect x="20" y="130" width="1200" height="50" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="150" class="cell" font-weight="600" fill="#18181B">zarf-dev/zarf (agent)</text>
+  <text x="28" y="167" class="mono" fill="#71717A">127.0.0.1:31999/zarf-dev/zarf/agent:v1.1.1-zarf-2203613481</text>
+  <text x="448" y="159" class="mono" fill="#27272A">2</text>
+  <rect x="518" y="149" width="120" height="12" rx="3" fill="#E4E4E7"/>
+  <rect x="518" y="149" width="56" height="12" rx="3" fill="#0F766E"/>
+  <text x="646" y="159" class="mono" fill="#18181B">47.5%</text>
+  <text x="708" y="159" class="mono" fill="#3F3F46">1607 B</text>
+  <rect x="794" y="145" width="134" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="861" y="159" text-anchor="middle" class="pill" fill="#92400E">FAIL_INDEX_ONLY</text>
+  <rect x="942" y="145" width="174" height="20" rx="10" fill="#DBEAFE"/>
+  <text x="1029" y="159" text-anchor="middle" class="pill" fill="#1E40AF">PASS_VIA_INDEX_BRIDGE</text>
+  <text x="1132" y="159" class="mono" fill="#3F3F46">6 blobs</text>
+  <rect x="20" y="180" width="1200" height="50" fill="#F7F6F2" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="200" class="cell" font-weight="600" fill="#18181B">zarf-dev/zarf (init component)</text>
+  <text x="28" y="217" class="mono" fill="#71717A">127.0.0.1:31999/zarf-dev/components/init/zarf-agent:v1.1.1-zarf-753923056</text>
+  <text x="448" y="209" class="mono" fill="#27272A">1 (single)</text>
+  <rect x="518" y="199" width="120" height="12" rx="3" fill="#E4E4E7"/>
+  <text x="646" y="209" class="mono" fill="#18181B">0.0%</text>
+  <text x="708" y="209" class="mono" fill="#3F3F46">n/a</text>
+  <rect x="794" y="195" width="134" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="861" y="209" text-anchor="middle" class="pill" fill="#166534">PASS</text>
+  <rect x="942" y="195" width="174" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1029" y="209" text-anchor="middle" class="pill" fill="#166534">PASS</text>
+  <text x="1132" y="209" class="mono" fill="#3F3F46">4 blobs</text>
+  <rect x="20" y="230" width="1200" height="50" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="250" class="cell" font-weight="600" fill="#18181B">ossf/oss-crs-actions (runner)</text>
+  <text x="28" y="267" class="mono" fill="#71717A">127.0.0.1:31999/ossf/oss-crs-runner:latest-zarf-2872577438</text>
+  <text x="448" y="259" class="mono" fill="#27272A">1 (single)</text>
+  <rect x="518" y="249" width="120" height="12" rx="3" fill="#E4E4E7"/>
+  <text x="646" y="259" class="mono" fill="#18181B">0.0%</text>
+  <text x="708" y="259" class="mono" fill="#3F3F46">n/a</text>
+  <rect x="794" y="245" width="134" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="861" y="259" text-anchor="middle" class="pill" fill="#166534">PASS</text>
+  <rect x="942" y="245" width="174" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1029" y="259" text-anchor="middle" class="pill" fill="#166534">PASS</text>
+  <text x="1132" y="259" class="mono" fill="#3F3F46">8 blobs</text>
+  <rect x="20" y="280" width="1200" height="50" fill="#F7F6F2" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="300" class="cell" font-weight="600" fill="#18181B">ossf/scorecard</text>
+  <text x="28" y="317" class="mono" fill="#71717A">127.0.0.1:31999/ossf/scorecard:v5.7.0-zarf-985342196</text>
+  <text x="448" y="309" class="mono" fill="#27272A">2</text>
+  <rect x="518" y="299" width="120" height="12" rx="3" fill="#E4E4E7"/>
+  <rect x="518" y="299" width="56" height="12" rx="3" fill="#0F766E"/>
+  <text x="646" y="309" class="mono" fill="#18181B">47.5%</text>
+  <text x="708" y="309" class="mono" fill="#3F3F46">810 B</text>
+  <rect x="794" y="295" width="134" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="861" y="309" text-anchor="middle" class="pill" fill="#92400E">FAIL_INDEX_ONLY</text>
+  <rect x="942" y="295" width="174" height="20" rx="10" fill="#DBEAFE"/>
+  <text x="1029" y="309" text-anchor="middle" class="pill" fill="#1E40AF">PASS_VIA_INDEX_BRIDGE</text>
+  <text x="1132" y="309" class="mono" fill="#3F3F46">6 blobs</text>
+  <rect x="20" y="330" width="1200" height="50" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="350" class="cell" font-weight="600" fill="#18181B">sigstore/cosign</text>
+  <text x="28" y="367" class="mono" fill="#71717A">127.0.0.1:31999/sigstore/cosign/cosign:v3.1.6-zarf-958261921</text>
+  <text x="448" y="359" class="mono" fill="#27272A">6</text>
+  <rect x="518" y="349" width="120" height="12" rx="3" fill="#E4E4E7"/>
+  <rect x="518" y="349" width="98" height="12" rx="3" fill="#0F766E"/>
+  <text x="646" y="359" class="mono" fill="#18181B">82.5%</text>
+  <text x="708" y="359" class="mono" fill="#3F3F46">1895 B</text>
+  <rect x="794" y="345" width="134" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="861" y="359" text-anchor="middle" class="pill" fill="#166534">PASS</text>
+  <rect x="942" y="345" width="174" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1029" y="359" text-anchor="middle" class="pill" fill="#166534">PASS</text>
+  <text x="1132" y="359" class="mono" fill="#3F3F46">12 blobs</text>
+  <rect x="20" y="380" width="1200" height="50" fill="#F7F6F2" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="400" class="cell" font-weight="600" fill="#18181B">sigstore/rekor (server)</text>
+  <text x="28" y="417" class="mono" fill="#71717A">127.0.0.1:31999/sigstore/rekor/rekor-server:v1.6.6-zarf-4282489561</text>
+  <text x="448" y="409" class="mono" fill="#27272A">2</text>
+  <rect x="518" y="399" width="120" height="12" rx="3" fill="#E4E4E7"/>
+  <rect x="518" y="399" width="57" height="12" rx="3" fill="#0F766E"/>
+  <text x="646" y="409" class="mono" fill="#18181B">48.0%</text>
+  <text x="708" y="409" class="mono" fill="#3F3F46">1609 B</text>
+  <rect x="794" y="395" width="134" height="20" rx="10" fill="#FEF3C7"/>
+  <text x="861" y="409" text-anchor="middle" class="pill" fill="#92400E">FAIL_INDEX_ONLY</text>
+  <rect x="942" y="395" width="174" height="20" rx="10" fill="#DBEAFE"/>
+  <text x="1029" y="409" text-anchor="middle" class="pill" fill="#1E40AF">PASS_VIA_INDEX_BRIDGE</text>
+  <text x="1132" y="409" class="mono" fill="#3F3F46">8 blobs</text>
+  <rect x="20" y="430" width="1200" height="50" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="450" class="cell" font-weight="600" fill="#18181B">guacsec/guac</text>
+  <text x="28" y="467" class="mono" fill="#71717A">127.0.0.1:31999/guacsec/guac:v1.1.0-zarf-2978606453</text>
+  <text x="448" y="459" class="mono" fill="#27272A">2</text>
+  <rect x="518" y="449" width="120" height="12" rx="3" fill="#E4E4E7"/>
+  <rect x="518" y="449" width="57" height="12" rx="3" fill="#0F766E"/>
+  <text x="646" y="459" class="mono" fill="#18181B">48.0%</text>
+  <text x="708" y="459" class="mono" fill="#3F3F46">743 B</text>
+  <rect x="794" y="445" width="134" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="861" y="459" text-anchor="middle" class="pill" fill="#166534">PASS</text>
+  <rect x="942" y="445" width="174" height="20" rx="10" fill="#DCFCE7"/>
+  <text x="1029" y="459" text-anchor="middle" class="pill" fill="#166534">PASS</text>
+  <text x="1132" y="459" class="mono" fill="#3F3F46">8 blobs</text>
+  <rect x="20" y="480" width="1200" height="50" fill="#F7F6F2" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="500" class="cell" font-weight="600" fill="#18181B">google/osv-scanner</text>
+  <text x="28" y="517" class="mono" fill="#71717A">127.0.0.1:31999/google/osv-scanner:v2.8.0-zarf-688353563</text>
+  <text x="448" y="509" class="mono" fill="#27272A">2</text>
+  <rect x="518" y="499" width="120" height="12" rx="3" fill="#E4E4E7"/>
+  <rect x="518" y="499" width="58" height="12" rx="3" fill="#0F766E"/>
+  <text x="646" y="509" class="mono" fill="#18181B">48.8%</text>
+  <text x="708" y="509" class="mono" fill="#3F3F46">1611 B</text>
+  <rect x="794" y="495" width="134" height="20" rx="10" fill="#FEE2E2"/>
+  <text x="861" y="509" text-anchor="middle" class="pill" fill="#991B1B">FAIL_UNSIGNED</text>
+  <rect x="942" y="495" width="174" height="20" rx="10" fill="#FEE2E2"/>
+  <text x="1029" y="509" text-anchor="middle" class="pill" fill="#991B1B">FAIL_UNSIGNED</text>
+  <text x="1132" y="509" class="mono" fill="#3F3F46">4 blobs</text>
+  <rect x="20" y="530" width="1200" height="50" fill="#FFFFFF" stroke="#ECEAE4" stroke-width="0.75"/>
+  <text x="28" y="550" class="cell" font-weight="600" fill="#18181B">fluxcd/source-controller</text>
+  <text x="28" y="567" class="mono" fill="#71717A">127.0.0.1:31999/fluxcd/source-controller:v1.5.0-zarf-3763324300</text>
+  <text x="448" y="559" class="mono" fill="#27272A">3</text>
+  <rect x="518" y="549" width="120" height="12" rx="3" fill="#E4E4E7"/>
+  <rect x="518" y="549" width="78" height="12" rx="3" fill="#0F766E"/>
+  <text x="646" y="559" class="mono" fill="#18181B">65.1%</text>
+  <text x="708" y="559" class="mono" fill="#3F3F46">2382 B</text>
+  <rect x="794" y="545" width="134" height="20" rx="10" fill="#E0E7FF"/>
+  <text x="861" y="559" text-anchor="middle" class="pill" fill="#3730A3">FAIL_LEGACY_ONLY</text>
+  <rect x="942" y="545" width="174" height="20" rx="10" fill="#E0E7FF"/>
+  <text x="1029" y="559" text-anchor="middle" class="pill" fill="#3730A3">FAIL_LEGACY_ONLY</text>
+  <text x="1132" y="559" class="mono" fill="#3F3F46">4 blobs</text>
+  <text x="28" y="614" class="foot" fill="#52525B">Source: results/zep0080_kyverno_matrix.json | Real oras-go/v2 content/oci single-arch layouts read back &amp; cryptographically verified offline via sigstore-go.</text>
+  <text x="28" y="632" class="foot" fill="#71717A">Key Finding: Single-arch extraction saves 47.5-82.5% payload bytes &amp; lets ZEP-0080 CLI bridge verify index-only targets, while stock Kyverno needs per-platform signing (~5-11 KB/arch).</text>
+</svg>

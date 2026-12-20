@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 326" width="920" height="326" role="img" aria-label="ZEP-0080 single-arch air-gap extraction and Kyverno admission benchmark">
+  <style>
+    .bg { fill: #FAF9F6; }
+    .kicker { font: 700 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #0F766E; letter-spacing: 0.08em; }
+    .title { font: 800 18px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #111827; }
+    .box-t { font: 700 13px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #111827; }
+    .box-s { font: 500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #4B5563; }
+    .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1F2937; }
+    .pill { font: 700 10px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #FFFFFF; letter-spacing: 0.04em; }
+    .lbl { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #374151; }
+  </style>
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="326" rx="12"/>
+  <text x="28" y="30" class="kicker">WORKFLOW 02 · ANSWERING @AUSTINABRO321'S DEC 16 ZEP-0080 (PROPOSALS#81) CHALLENGE</text>
+  <text x="28" y="54" class="title">Single-Arch Extraction Saves 47.5% to 82.5%, Yet Breaks Stock Kyverno on 3/7 Signed Images</text>
+
+  <!-- Left input box -->
+  <rect x="28" y="84" width="196" height="122" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+  <text x="42" y="108" class="box-t">Upstream Multi-Arch</text>
+  <text x="42" y="126" class="box-s">9 OCI container targets</text>
+  <text x="42" y="143" class="box-s">GHCR /referrers/ = 404</text>
+  <text x="42" y="160" class="box-s">Fallback tag + empty-type</text>
+  <text x="42" y="177" class="mono">cosign: 386.8 MB (6 arch)</text>
+  <text x="42" y="193" class="mono">scorecard: 67.2 MB (2 arch)</text>
+
+  <line x1="224" y1="145" x2="262" y2="145" stroke="#475569" stroke-width="2" marker-end="url(#arr-slate)"/>
+
+  <!-- Middle Zarf Package Create + CRC32 Mutate -->
+  <rect x="266" y="84" width="214" height="122" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="366" y="74" width="104" height="20" rx="10" fill="#1D4ED8"/>
+  <text x="418" y="88" text-anchor="middle" class="pill">47.5% to 82.5%</text>
+  <text x="280" y="108" class="box-t">Zarf Single-Arch Extract</text>
+  <text x="280" y="126" class="box-s">Pulls linux/amd64 only</text>
+  <text x="280" y="143" class="box-s">Mutates tag via CRCTag:</text>
+  <text x="280" y="160" class="mono">127.0.0.1:31999/...-zarf-CRC</text>
+  <text x="280" y="177" class="box-s">Attaches ZEP-0080 index</text>
+  <text x="280" y="193" class="mono">evidence.v1 (743 to 1,895 B)</text>
+
+  <!-- Split arrows to 3 outcomes -->
+  <path d="M 480 116 C 510 116, 512 96, 540 96" fill="none" stroke="#B91C1C" stroke-width="2" marker-end="url(#arr-red)"/>
+  <path d="M 480 145 L 540 145" fill="none" stroke="#B45309" stroke-width="2" marker-end="url(#arr-amber)"/>
+  <path d="M 480 174 C 510 174, 512 204, 540 204" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <!-- Right outcome 1: Stock Kyverno -->
+  <rect x="544" y="70" width="348" height="58" rx="9" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="558" y="92" class="box-t">Path A: Stock Kyverno verifyImages (4/7 Pass)</text>
+  <text x="558" y="110" class="box-s">FAIL_INDEX_ONLY on 3/7: zarf/agent, scorecard, rekor-server</text>
+
+  <!-- Right outcome 2: ZEP-0080 Read-Back Bridge -->
+  <rect x="544" y="136" width="348" height="58" rx="9" fill="#FFFBEB" stroke="#D97706" stroke-width="1.5"/>
+  <text x="558" y="158" class="box-t">Path B: ZEP-0080 CLI Bridge (7/7 Pass Offline)</text>
+  <text x="558" y="176" class="box-s">oras-go Predecessors read-back + sigstore-go index verify</text>
+
+  <!-- Right outcome 3: Upstream Per-Platform Signing -->
+  <rect x="544" y="202" width="348" height="58" rx="9" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.6"/>
+  <text x="558" y="224" class="box-t">Path C: Upstream Per-Arch Signing (7/7 Native)</text>
+  <text x="558" y="242" class="box-s">Costs only ~5 to 11 KB/arch; stock Kyverno passes natively</text>
+
+  <!-- Bottom takeaway strip -->
+  <rect x="28" y="274" width="864" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="460" y="296" text-anchor="middle" class="mono">Takeaway: Keep ZEP-0080 empty-type referrer preservation + index bridge for CLI, AND ship per-arch signing in Deliverable #4 pilots.</text>
+</svg>

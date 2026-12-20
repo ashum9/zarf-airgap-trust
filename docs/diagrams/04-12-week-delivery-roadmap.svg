@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 264" width="920" height="264" role="img" aria-label="12-week Zarf LFX delivery roadmap">
+  <style>
+    .bg { fill: #FAF9F6; }
+    .kicker { font: 700 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #0F766E; letter-spacing: 0.08em; }
+    .title { font: 800 18px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #111827; }
+    .box-t { font: 700 13px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #111827; }
+    .box-s { font: 500 11px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #4B5563; }
+    .mono { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, monospace; fill: #1F2937; }
+    .pill { font: 700 10px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #FFFFFF; letter-spacing: 0.04em; }
+    .lbl { font: 700 10.5px -apple-system, BlinkMacSystemFont, "Inter", sans-serif; fill: #374151; }
+  </style>
+  <defs>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F766E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B91C1C"/>
+    </marker>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#B45309"/>
+    </marker>
+  </defs>
+  <rect class="bg" width="920" height="264" rx="12"/>
+  <text x="28" y="30" class="kicker">ROADMAP 04 · 12-WEEK ZARF LFX DELIVERY PLAN (JAN 18 TO APR 9, 2027)</text>
+  <text x="28" y="54" class="title">From Air-Gapped Linux kind + Kyverno Lab to Upstream OpenSSF Release Adoption</text>
+
+  <rect x="28" y="78" width="198" height="118" rx="10" fill="#FFFFFF" stroke="#334155" stroke-width="1.6"/>
+  <rect x="116" y="68" width="102" height="20" rx="10" fill="#334155"/>
+  <text x="167" y="82" text-anchor="middle" class="pill">LAB + DOCS</text>
+  <text x="40" y="104" class="box-t">Weeks 1 to 4</text>
+  <text x="40" y="122" class="box-s">Linux kind + Zarf v1.1.1</text>
+  <text x="40" y="139" class="box-s">Offline Kyverno lab</text>
+  <text x="40" y="156" class="box-s">Deliverable #1 Best</text>
+  <text x="40" y="172" class="box-s">Practices (ZEP-0050/80)</text>
+  <text x="40" y="188" class="mono">Pilot list signed off</text>
+
+  <line x1="226" y1="137" x2="248" y2="137" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <rect x="252" y="78" width="198" height="118" rx="10" fill="#EFF6FF" stroke="#2563EB" stroke-width="1.6"/>
+  <rect x="336" y="68" width="106" height="20" rx="10" fill="#1D4ED8"/>
+  <text x="389" y="82" text-anchor="middle" class="pill">WORKFLOW #2A</text>
+  <text x="264" y="104" class="box-t">Weeks 5 &amp; 6 (Midterm)</text>
+  <text x="264" y="122" class="box-s">Standalone SHA-pinned</text>
+  <text x="264" y="139" class="box-s">Cosign v3 + per-arch</text>
+  <text x="264" y="156" class="box-s">Signed SPDX/SLSA +</text>
+  <text x="264" y="172" class="box-s">Zarf v1beta1 + root</text>
+  <text x="264" y="188" class="mono">Live air-gap Kyverno</text>
+
+  <line x1="450" y1="137" x2="472" y2="137" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <rect x="476" y="78" width="198" height="118" rx="10" fill="#FFFBEB" stroke="#D97706" stroke-width="1.6"/>
+  <rect x="556" y="68" width="110" height="20" rx="10" fill="#B45309"/>
+  <text x="611" y="82" text-anchor="middle" class="pill">ADD-ON + #3</text>
+  <text x="488" y="104" class="box-t">Weeks 7 &amp; 8</text>
+  <text x="488" y="122" class="box-s">Non-breaking add-on</text>
+  <text x="488" y="139" class="box-s">workflow_call + OID .1.14</text>
+  <text x="488" y="156" class="box-s">Consumer Playbook (#3)</text>
+  <text x="488" y="172" class="box-s">Fresh-cluster replay</text>
+  <text x="488" y="188" class="mono">0 outbound HTTP gate</text>
+
+  <line x1="674" y1="137" x2="696" y2="137" stroke="#0F766E" stroke-width="2" marker-end="url(#arr-teal)"/>
+
+  <rect x="700" y="78" width="192" height="118" rx="10" fill="#ECFDF5" stroke="#0F766E" stroke-width="1.8"/>
+  <rect x="780" y="68" width="104" height="20" rx="10" fill="#0F766E"/>
+  <text x="832" y="82" text-anchor="middle" class="pill">PILOTS #4</text>
+  <text x="712" y="104" class="box-t">Weeks 9 to 12</text>
+  <text x="712" y="122" class="box-s">Triage upstream issues</text>
+  <text x="712" y="139" class="box-s">1-2 OpenSSF pilot PRs</text>
+  <text x="712" y="156" class="box-s">(scorecard, guac, rekor)</text>
+  <text x="712" y="172" class="box-s">Zarf &amp; OpenSSF talk</text>
+  <text x="712" y="188" class="mono">Public docs + CI green</text>
+
+  <rect x="28" y="212" width="864" height="36" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="460" y="234" text-anchor="middle" class="mono">Strict Zarf Discipline (#5719 / #5812): Zero unsolicited PRs on zarf-dev/zarf; every upstream proposal triaged first with maintainers.</text>
+</svg>
